@@ -70,8 +70,25 @@ jobs:
           cd build
           zip -qry Orbit-unsigned.ipa Payload
           shasum -a 256 Orbit-unsigned.ipa > IPA-SHA256SUMS
-      - uses: actions/upload-artifact@v4
+      - name: Bound artifact storage before upload
+        id: storage_guard
         if: always()
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          files = list(Path('build').glob('*.txt'))
+          files += [Path(p) for p in ['build/Orbit-unsigned.ipa', 'build/IPA-SHA256SUMS', 'Orbit.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved', 'Runtime/runtime-provenance.json']]
+          total = sum(p.stat().st_size for p in files if p.is_file())
+          allowed = total <= 400_000_000
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('allowed=' + str(allowed).lower() + '\n')
+          print('Requested artifact bytes:', total, 'Limit: 400000000; retention: one day')
+          if not allowed:
+              raise SystemExit('Artifact exceeds the bounded free-storage experiment. Upload withheld.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.storage_guard.outputs.allowed == 'true'
         with:
           name: Orbit-${{ inputs.profile }}-build-evidence
           path: |
