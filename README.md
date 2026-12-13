@@ -2,7 +2,7 @@
 
 A native iPhone feasibility prototype for a local general-purpose agent and its own graphical Linux computer.
 
-**Feasibility foundation:** 18 shared Swift tests pass. The Linux desktop, Firefox, file/command tools and a real click/type/result check have run locally on Windows Docker. The iOS app/MLX build, on-phone guest/inference operation and background capability remain unverified. This is not the completed iPhone computer-use milestone.
+**Feasibility foundation:** 18 shared Swift tests pass. The Linux desktop, Firefox, file/command tools and a real click/type/result check have run locally on Windows Docker. The foundation and full MLX/computer profiles now compile and produce unsigned iPhone IPAs. On-phone guest/inference operation and background capability remain unverified. This is not the completed iPhone computer-use milestone.
 
 Read the durable [resume checkpoint](RESUME.md) first when continuing this work. The accepted [design preview](Design/preview.html) contains UI fixtures, not a running app.
 
@@ -20,8 +20,8 @@ The accepted visual direction uses warm ivory, deep ink, burnt-orange actions, s
 - [Verified UTM artifact inspection](Docs/RUNTIME-ARTIFACT.json)
 - [Durable progress checkpoint](RESUME.md)
 
-From this directory, portable checks run with `python -m unittest discover -s Tests/Portable -v`; native core checks require `swift test`. Authorized native build attempts are running in the public repository. No successful IPA has been recorded yet, and no Apple credentials are in the project.
+From this directory, portable checks run with `python -m unittest discover -s Tests/Portable -v`; native core checks require `swift test`. Authorized native build attempts are running in the public repository. Both unsigned IPAs are saved locally with checksums and archive inspection. No Apple credentials are in the project.
 
 The current app intentionally pauses the agent and guest CPU when backgrounded. The separate CPU probe measures continued processing; guest/model background continuation is not yet demonstrated. No paid service, remote runtime, JIT, hypervisor, increased-memory or background-GPU entitlement is assumed.
 
-Public source repository: [rtxt007/Orbit](https://github.com/rtxt007/Orbit). The owner authorized publication and free macOS build execution. The [native build workflow](https://github.com/rtxt007/Orbit/actions/workflows/ios-build.yml) is the next compilation gate; a prepared workflow alone is not a successful build.
+Public source repository: [rtxt007/Orbit](https://github.com/rtxt007/Orbit). The owner authorized publication and free macOS build execution. The [full computer build](https://github.com/rtxt007/Orbit/actions/runs/49118450376) succeeded; [build and archive evidence](Docs/CI/computer-build.json) records its exact source revision. Next is local signing/install and actual phone execution.

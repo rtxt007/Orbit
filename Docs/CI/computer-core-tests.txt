@@ -1,0 +1,44 @@
+Building for debugging...
+[0/7] /Users/runner/work/Orbit/Orbit/.build/arm64-apple-macosx/debug/OrbitCorePackageTests.derived/runner.swift
+[1/7] Write sources
+[4/7] Write swift-version-7974D3F7F03D5E95.txt
+[6/14] Emitting module OrbitCore
+[7/16] Compiling OrbitCore AgentEngine.swift
+[8/16] Compiling OrbitCore CheckpointStore.swift
+[9/16] Compiling OrbitCore Contracts.swift
+[10/16] Compiling OrbitCore FileComputer.swift
+[11/16] Compiling OrbitCore GuestReplyDecoder.swift
+[12/16] Compiling OrbitCore ModelDecisionDecoder.swift
+[13/16] Compiling OrbitCore Procedure.swift
+[14/16] Compiling OrbitCore RFBWire.swift
+[15/19] Compiling OrbitCoreTests GuestReplyDecoderTests.swift
+[16/20] Compiling OrbitCoreTests AgentEngineTests.swift
+[17/20] Emitting module OrbitCoreTests
+[18/20] Compiling OrbitCoreTests RFBWireTests.swift
+[19/22] Compiling OrbitCorePackageTests runner.swift
+[20/22] Emitting module OrbitCorePackageTests
+[20/22] Write Objects.LinkFileList
+[21/22] Linking OrbitCorePackageTests
+Build complete! (37.92s)
+[1/18] Testing OrbitCoreTests.AgentEngineTests/testChangedObservationInvalidatesApproval
+[2/18] Testing OrbitCoreTests.AgentEngineTests/testCheckpointRoundTrip
+[3/18] Testing OrbitCoreTests.AgentEngineTests/testCancellationDiscardsLateModelResult
+[4/18] Testing OrbitCoreTests.AgentEngineTests/testGrantIsExactScopedAndExpires
+[5/18] Testing OrbitCoreTests.AgentEngineTests/testDenialDoesNotDispatch
+[6/18] Testing OrbitCoreTests.AgentEngineTests/testFileDiagnosticRequiresBothApprovalsAndVerifiesRealContents
+[7/18] Testing OrbitCoreTests.AgentEngineTests/testMalformedModelOutputIsRejected
+[8/18] Testing OrbitCoreTests.AgentEngineTests/testProcedureReplaysExactReviewedActionAndRequiresFinalInspection
+[9/18] Testing OrbitCoreTests.AgentEngineTests/testRecoveryNeverReplaysInFlightAction
+[10/18] Testing OrbitCoreTests.AgentEngineTests/testStepBudgetStopsFurtherActions
+[11/18] Testing OrbitCoreTests.AgentEngineTests/testTraversalAndSymlinkEscapeAreRejected
+[12/18] Testing OrbitCoreTests.AgentEngineTests/testTakeoverDiscardsLateInference
+[13/18] Testing OrbitCoreTests.AgentEngineTests/testWriteAheadFailurePreventsExecution
+[14/18] Testing OrbitCoreTests.GuestReplyDecoderTests/testOtherBootAndMatchingErrorFailClosed
+[15/18] Testing OrbitCoreTests.GuestReplyDecoderTests/testQueuedPingCannotMasqueradeAsCommandResult
+[16/18] Testing OrbitCoreTests.RFBWireTests/testPointerAndUnicodeEncoding
+[17/18] Testing OrbitCoreTests.RFBWireTests/testRawRectanglesConvertBGRAndKeepOtherPixels
+[18/18] Testing OrbitCoreTests.RFBWireTests/testTruncatedPacketRejected
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

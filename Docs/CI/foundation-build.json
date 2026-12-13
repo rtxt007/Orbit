@@ -1,0 +1,12 @@
+{
+  "profile": "foundation",
+  "runURL": "https://github.com/rtxt007/Orbit/actions/runs/49118447558",
+  "sourceRevision": "1df0160b73188bce9aba20f9313a3a721e313879",
+  "conclusion": "success",
+  "appleDeviceCompilation": true,
+  "unsignedIPAPackaged": true,
+  "installed": false,
+  "modelExecuted": false,
+  "guestBootedOnPhone": false,
+  "physicalPhoneTested": false
+}

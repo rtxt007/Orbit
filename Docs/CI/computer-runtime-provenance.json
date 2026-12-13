@@ -1,0 +1,13 @@
+{
+  "utmSourceRevision": "3d4b8d8cb1ce93a8b1a9610695c12487685f0c15",
+  "sourceArtifact": "UTM-SE.ipa",
+  "sha256": "cb640d26b6edf710ef2469c05d88b3a19225ff3a3169fa7a966bd2031fe10330",
+  "bundleIdentifier": "com.utmapp.UTM-SE",
+  "version": "5.0.9",
+  "backend": "UTM SE interpreter / guest x86_64 / host iOS arm64",
+  "bootFiles": {
+    "initramfs-virt": "68a8638ea88521f0a9bf01a8ee6ebb9df8fb7f8fdb93f7e02033ad303983215b",
+    "vmlinuz-virt": "cdae11b1caaa204b398d735e159020e8a4d0387a43bf39315454b95d2b3ed0ca"
+  },
+  "verification": "staged only; not compiled, booted, signed or device-tested"
+}

@@ -2,9 +2,19 @@
   "inspectedDate": "2026-12-13",
   "candidates": [
     {
-      "repository": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct-mlx",
+      "repository": "mlx-community/SmolVLM2-500M-Video-Instruct-mlx",
       "error": "<urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>",
-      "phoneBenchmarks": null
+      "phoneBenchmarks": null,
+      "earlierProbeRepository": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct-mlx",
+      "webConfirmed": {
+        "revision": "fa57db46815177fbdfd65cc85a2b3416a8332268",
+        "license": "apache-2.0",
+        "approximateWeightBytes": 1020000000,
+        "weightSHA256": "a9839c8f79ecc93e54a00dc73cc0e68ba477debcd065d50c1c289fbb1075f981",
+        "metadataSource": "https://huggingface.co/mlx-community/SmolVLM2-500M-Video-Instruct-mlx/commit/fa57db46815177fbdfd65cc85a2b3416a8332268",
+        "weightSource": "https://huggingface.co/mlx-community/SmolVLM2-500M-Video-Instruct-mlx/blob/main/model.safetensors",
+        "limits": "Web metadata only. Complete pinned API inventory and local weights remain unavailable; no inference."
+      }
     },
     {
       "repository": "mlx-community/Qwen3-VL-2B-Instruct-4bit",

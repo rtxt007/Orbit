@@ -47,7 +47,7 @@ def main():
     core = json.loads((ROOT/"Docs/CORE-TESTS.json").read_text()) if (ROOT/"Docs/CORE-TESTS.json").exists() else None
     result={"kind":"Portable structural checks; not Apple SDK compilation", "counts":counts,"declaredTokenContrast":colors,
             "sharedCoreEvidence": {"executedTests":core["executedXCTestCount"],"exitCode":core["exitCode"],"environment":core["environment"]} if core else None,
-            "iosCompiled":False,"modelExecuted":False,"phoneTested":False}
+            "appleSDKCompilationPerformedByThisCheck":False,"modelExecuted":False,"phoneTested":False}
     print(json.dumps(result,indent=2))
     return result
 

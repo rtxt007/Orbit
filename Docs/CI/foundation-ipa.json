@@ -1,0 +1,59 @@
+{
+  "kind": "Archive inspection only; no signing, installation, dynamic loading, boot or inference",
+  "profile": "foundation",
+  "artifact": "Orbit-foundation-unsigned.ipa",
+  "bytes": 596546,
+  "sha256": "3e1a7d2bde5a0b1f49718a4b2ecb69d5536ebb66b0c7caa9e08b5ab6e5bcff63",
+  "minimumOS": "26.0",
+  "bundleIdentifier": "org.orbitlab.local",
+  "mainExecutable": {
+    "cpuType": 16777228,
+    "arm64": true,
+    "platform": 2,
+    "iOSDevice": true,
+    "dependencies": [
+      "/System/Library/Frameworks/Foundation.framework/Foundation",
+      "/usr/lib/libobjc.A.dylib",
+      "/usr/lib/libSystem.B.dylib",
+      "/System/Library/Frameworks/BackgroundTasks.framework/BackgroundTasks",
+      "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+      "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics",
+      "/System/Library/Frameworks/CryptoKit.framework/CryptoKit",
+      "/System/Library/Frameworks/FoundationModels.framework/FoundationModels",
+      "/System/Library/Frameworks/Network.framework/Network",
+      "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "/System/Library/Frameworks/UIKit.framework/UIKit",
+      "/usr/lib/swift/libswiftCore.dylib",
+      "/usr/lib/swift/libswiftCoreFoundation.dylib",
+      "/usr/lib/swift/libswiftCoreImage.dylib",
+      "/usr/lib/swift/libswiftDispatch.dylib",
+      "/usr/lib/swift/libswiftMetal.dylib",
+      "/usr/lib/swift/libswiftOSLog.dylib",
+      "/usr/lib/swift/libswiftObjectiveC.dylib",
+      "/usr/lib/swift/libswiftObservation.dylib",
+      "/usr/lib/swift/libswiftQuartzCore.dylib",
+      "/usr/lib/swift/libswiftSpatial.dylib",
+      "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib",
+      "/usr/lib/swift/libswiftXPC.dylib",
+      "/usr/lib/swift/libswift_Builtin_float.dylib",
+      "/usr/lib/swift/libswift_Concurrency.dylib",
+      "/usr/lib/swift/libswiftos.dylib",
+      "/usr/lib/swift/libswiftsimd.dylib"
+    ]
+  },
+  "frameworks": [],
+  "frameworkCount": 0,
+  "guestBootData": {
+    "vmlinuz-virt": false,
+    "initramfs-virt": false
+  },
+  "metalLibraries": [],
+  "missingDependencyPaths": [],
+  "checks": {
+    "bundleIdentifier": true,
+    "deviceExecutable": true,
+    "deviceFrameworks": true,
+    "bundledDependencyPaths": true
+  },
+  "allChecksPassed": true
+}

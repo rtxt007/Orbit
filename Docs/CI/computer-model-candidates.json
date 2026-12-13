@@ -1,0 +1,26 @@
+{
+  "kind": "Public metadata only; no weights, inference or hardware benchmark",
+  "observedUTC": "2026-12-13T13:59:42.411061+00:00",
+  "candidates": [
+    {
+      "repository": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct-mlx",
+      "phoneBenchmarks": null,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "repository": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+      "phoneBenchmarks": null,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "repository": "mlx-community/Qwen2.5-VL-3B-Instruct-4bit",
+      "phoneBenchmarks": null,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "repository": "lmstudio-community/Qwen3-VL-4B-Instruct-MLX-4bit",
+      "phoneBenchmarks": null,
+      "error": "HTTP Error 429: Too Many Requests"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Build and install Orbit
 
-These commands are prepared and reviewable. **Native build attempts have started on hosted macOS; a successful app build and install are not yet recorded.** `Docs/VERIFICATION.md` distinguishes executed checks from planned checks. The [durable handoff](../RESUME.md) preserves the complete task state.
+These commands are prepared and reviewable. **Both foundation and full computer profiles successfully compiled and packaged unsigned iPhone apps on hosted macOS. Installation and execution remain untested.** `Docs/VERIFICATION.md` distinguishes executed checks from planned checks. The [durable handoff](../RESUME.md) preserves the complete task state.
 
 ## Build profiles
 
@@ -12,20 +12,19 @@ These commands are prepared and reviewable. **Native build attempts have started
 
 The Apple baseline is not the open-model implementation. The file diagnostic is not the Linux computer. The `computer` profile is the source path to the intended local architecture; successful compilation still does not establish successful guest/model operation.
 
-## Immediate next external action
+## Current result and next external action
 
 The owner authorized source publication and free build execution. Source is published at [rtxt007/Orbit](https://github.com/rtxt007/Orbit), and [native build attempts](https://github.com/rtxt007/Orbit/actions/workflows/ios-build.yml) are running. The guest build passed after fixing CI export permissions. A public repository uses free standard hosted runners; private repositories consume included allowance and can incur charges after it is exhausted. No paid use is authorized. The native upload is bounded to400MB with one-day retention; recheck remaining artifact allowance before additional runs. See [GitHub's runner documentation](https://docs.github.com/en/actions/reference/runners/github-hosted-runners).
 
 The workflow files must be at the selected repository root under `.github/workflows`; upload the **contents of `outputs/Orbit`**, not its enclosing directory. A copy of the durable checkpoint is included there as repository `RESUME.md`.
 
-1. Run **Native iPhone feasibility build** with `profile=open-model` first. It runs the authored shared Swift tests, resolves packages, compiles an unsigned iPhone app and uploads build logs, toolchain versions and an IPA. Repair any actual compiler errors before calling the native foundation built.
-2. Run **Guest image build**. It uploads `orbit-guest-boot`. The large `orbit-guest-rootfs` upload is off by default; enable it only after checking available free artifact storage, or use the already built local disk. This is a data build, not a persistent hosted runtime. Record the run ID; when using the disk upload, download/extract `rootfs.img.gz` on Windows.
-3. Run **Native iPhone feasibility build** again with `profile=computer`, the completed guest run ID, and the pinned UTM checksum below. No Apple signing credentials are used by CI.
-4. Download the resulting unsigned IPA. Install/re-sign using the user's local Windows AltServer/AltStore flow. Then copy the guest/model data and run the phone acceptance sequence.
+The [foundation build](https://github.com/rtxt007/Orbit/actions/runs/49118447558) and [full computer build](https://github.com/rtxt007/Orbit/actions/runs/49118450376) both passed on source `1df0160b73188bce9aba20f9313a3a721e313879`. The full unsigned IPA is saved in the local delivery as `outputs/Orbit-computer-unsigned.ipa` (99,846,335 bytes; SHA256 `d5077f3fa052a5b93e7ca6539e143bdd509f224813f4cad12ca90a3a10d4f48a`). [Archive inspection](CI/computer-ipa.json) passed for all49 arm64/iOS frameworks, guest boot data, provenance and bundled dependency paths. The MLX Metal library is present. This is build evidence, not dynamic-loader/guest/inference execution.
 
-The workflow uses `macos-26` standard runners and records the selected Xcode/Swift versions. MLX source requires Swift 6.2+. Toolchain availability is checked by the build, not assumed to be proven here. Top-level source pins are fixed; transitive `Package.resolved`, installed XcodeGen and Alpine APK versions become build evidence on the first successful run. Retain those lockfiles/artifacts for subsequent reproduction.
+Next, sign/install the IPA using local Windows AltServer/AltStore, transfer the uncompressed guest data and a verified model folder, and run the phone sequence below. For a fresh build after the one-day guest artifact expires, rerun **Guest image build** with `upload_disk=false`, then manually run **Native iPhone feasibility build** with `profile=computer`, its new guest run ID and the pinned UTM checksum. Main source commits do not trigger builds; only explicit `build/foundation` / `build/computer` branch pushes do so. The current branch fallback guest run is a dated snapshot and must be refreshed after expiry.
 
-Artifacts expire after one day. Public standard runner compute is free; artifact storage has its own allowance. Keep paid Actions spending disabled and check available storage before dispatch. No billing setting has been read or changed by this prototype, and no paid consumption is authorized.
+The workflow uses `macos-26` standard runners and records the selected Xcode/Swift versions. MLX source requires Swift 6.2+. Toolchain availability is checked by the build, not assumed to be proven here. Top-level source pins are fixed. The successful build's complete transitive lockfile is saved as `Docs/CI/Package.resolved`, with actual toolchain/runtime evidence beside it. To reuse that resolution after XcodeGen, copy it into `Orbit.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved` before dependency resolution. Retain that lockfile and the installed Alpine inventory when reproducing.
+
+Artifacts expire after one day. Public standard runner compute is free; artifact storage has its own allowance. Keep paid Actions spending disabled and check available storage before dispatch. Billing/storage were read for the free-usage preflight; no billing setting was changed, and no paid consumption is authorized.
 
 ## Local macOS commands
 
@@ -105,10 +104,10 @@ The local source archive is reproducible with `python tools/package_source.py --
 Start with a small model from the [comparison matrix](MODELS.md). It must be an MLX-compatible safetensors/tokenizer conversion, not arbitrary PyTorch weights. Review the model card/license and obtain a full immutable 40-character revision from its repository before running:
 
 ```sh
-python3 tools/download_model.py --repository HuggingFaceTB/SmolVLM2-500M-Video-Instruct-mlx --revision FULL_40_CHARACTER_REVISION --accept-license apache-2.0 --output build/Models/SmolVLM2
+python3 tools/download_model.py --repository mlx-community/SmolVLM2-500M-Video-Instruct-mlx --revision fa57db46815177fbdfd65cc85a2b3416a8332268 --accept-license apache-2.0 --output build/Models/SmolVLM2
 ```
 
-The revision placeholder is intentionally not a fabricated pin. The local Hugging Face API metadata probe failed with connection resets; see `Benchmarks/models.json`. The downloader refuses a moving `main` revision, a mismatched/missing declared license, an existing destination, or a byte-budget/checksum mismatch. It downloads public data only and never reads a token. A failure leaves an incomplete folder for inspection rather than treating partial weights as installed.
+The SmolVLM conversion namespace was corrected against its actual repository. Its [commit](https://huggingface.co/mlx-community/SmolVLM2-500M-Video-Instruct-mlx/commit/fa57db46815177fbdfd65cc85a2b3416a8332268) and Apache-2.0 card declaration were verified through the web. The model is about1.02GB. The pinned API inventory/download still fails locally with connection resets; the macOS candidate API probe received HTTP429 for all four entries. Raw CI errors are in `CI/computer-model-candidates.json`. This command remains blocked on network access to Hugging Face; no weights have been downloaded. The downloader refuses a moving `main` revision, a mismatched/missing declared license, an existing destination, or a byte-budget/checksum mismatch. It downloads public data only and never reads a token. A failure leaves an incomplete folder for inspection rather than treating partial weights as installed.
 
 Copy the completed folder's **contents**, including `orbit-model.json`, into the app's `Orbit/Models/current/`. Files should include `config.json`, tokenizer files and all safetensors shards. The app checks every file against its manifest before loading through `VLMModelFactory`, outside the guest. It does not fetch weights or call a model service. Select **Open model · native MLX** and **Local Linux computer** only after boot. Native-file goals can also test the open model without the VM; some VLM processors require an image and may reject text-only input.
 

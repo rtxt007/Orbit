@@ -1,0 +1,16 @@
+{
+  "profile": "computer",
+  "runURL": "https://github.com/rtxt007/Orbit/actions/runs/49118450376",
+  "sourceRevision": "1df0160b73188bce9aba20f9313a3a721e313879",
+  "conclusion": "success",
+  "appleDeviceCompilation": true,
+  "unsignedIPAPackaged": true,
+  "installed": false,
+  "modelExecuted": false,
+  "guestBootedOnPhone": false,
+  "physicalPhoneTested": false,
+  "artifactArchiveSHA256": "762609d032e952a3a7e3c1aa51fd777dad34abdc05996264817048e36a75ead3",
+  "artifactArchiveBytes": 88342402,
+  "ipaSHA256": "d5077f3fa052a5b93e7ca6539e143bdd509f224813f4cad12ca90a3a10d4f48a",
+  "ipaBytes": 99846335
+}
