@@ -2,7 +2,6 @@ import CoreImage
 import CryptoKit
 import Foundation
 import MLX
-import MLXHuggingFace
 import MLXLMCommon
 import MLXVLM
 import OrbitCore
@@ -78,7 +77,7 @@ public actor MLXLocalModel: LocalModel {
         let loadStart = Date()
         if container == nil {
             try verifyArtifacts()
-            container = try await VLMModelFactory.shared.loadContainer(from: directory, using: #huggingFaceTokenizerLoader())
+            container = try await VLMModelFactory.shared.loadContainer(from: directory, using: LocalTokenizerLoader())
         }
         guard let container else { throw AgentError.unavailable("The local vision model did not load.") }
         let loadMS = Date().timeIntervalSince(loadStart)*1000
