@@ -1,0 +1,43 @@
+name: Guest image build
+on:
+  workflow_dispatch:
+    inputs:
+      upload_disk:
+        type: boolean
+        default: false
+        description: Upload the large rootfs only if available free artifact storage has been checked
+permissions:
+  contents: read
+jobs:
+  guest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test guest bridge
+        run: |
+          python3 -m venv build/venv
+          build/venv/bin/pip install PyYAML==6.0.3
+          build/venv/bin/python -m unittest discover -s Tests/Portable -v
+      - name: Build local desktop guest data
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y e2fsprogs
+          sudo bash Guest/build-image.sh build/guest
+          sudo gzip -c build/guest/rootfs.img > build/guest/rootfs.img.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orbit-guest-boot
+          path: build/guest/GuestBoot/*
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        if: inputs.upload_disk
+        with:
+          name: orbit-guest-rootfs
+          path: |
+            build/guest/rootfs.img.gz
+            build/guest/SHA256SUMS
+            build/guest/guest-packages.txt
+            build/guest/container-image-id.txt
+          compression-level: 0
+          retention-days: 1

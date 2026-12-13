@@ -1,0 +1,9 @@
+#!/bin/sh
+mkdir -p /run/dbus
+LIBGL_ALWAYS_SOFTWARE=1 Xorg :0 -ac -nolisten tcp vt1 > /var/log/orbit-xorg.log 2>&1 &
+attempt=0
+while [ ! -S /tmp/.X11-unix/X0 ] && [ "$attempt" -lt 60 ]; do
+    sleep 1
+    attempt=$((attempt + 1))
+done
+su -s /bin/sh orbit -c 'DISPLAY=:0 LIBGL_ALWAYS_SOFTWARE=1 dbus-run-session openbox-session' > /var/log/orbit-desktop.log 2>&1 &

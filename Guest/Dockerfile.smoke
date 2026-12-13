@@ -1,0 +1,4 @@
+FROM orbit-guest:local
+RUN apk add --no-cache qemu-system-x86_64 qemu-hw-display-virtio-vga qemu-img py3-pillow
+COPY smoke_guest.py /usr/local/bin/orbit-smoke.py
+ENTRYPOINT ["python3", "/usr/local/bin/orbit-smoke.py"]

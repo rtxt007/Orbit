@@ -1,0 +1,16 @@
+{
+  "environment": "Windows host, Python 3.13; not iOS",
+  "command": "python -m unittest discover -s Tests/Portable -v",
+  "totalTests": 11,
+  "passed": 10,
+  "skipped": 1,
+  "skipReason": "Windows symlink permission unavailable",
+  "exitCode": 0,
+  "separateLinuxGuestServiceRun": {
+    "command": "python3 /source/Tests/Portable/test_guest_bridge.py -v",
+    "passed": 7,
+    "skipped": 0,
+    "includesSymlinkCase": true,
+    "exitCode": 0
+  }
+}

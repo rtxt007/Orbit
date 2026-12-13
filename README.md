@@ -1,2 +1,27 @@
 # Orbit
-A native iPhone feasibility prototype for a local AI agent and its own graphical Linux computer. Open weights, live view, takeover and explicit approvals.
+
+A native iPhone feasibility prototype for a local general-purpose agent and its own graphical Linux computer.
+
+**Feasibility foundation:** 18 shared Swift tests pass. The Linux desktop, Firefox, file/command tools and a real click/type/result check have run locally on Windows Docker. The iOS app/MLX build, on-phone guest/inference operation and background capability remain unverified. This is not the completed iPhone computer-use milestone.
+
+Read the durable [resume checkpoint](RESUME.md) first when continuing this work. The accepted [design preview](Design/preview.html) contains UI fixtures, not a running app.
+
+Orbit pairs a native agent/controller with an in-process Linux computer. Native MLX inference runs outside the guest, on the same phone. The computer is intended to include its own desktop, Firefox, files, terminal and software, with a live view and takeover. The first controlled tasks evaluate these general abilities; they do not narrow the app to form filling or job applications.
+
+Implemented source includes typed observation/action/check boundaries, approval for initial actions, exact expiring standing grants, write-ahead checkpoints, interruption recovery, manual takeover input, reviewed memory/procedures, real native file diagnostics, optional Apple text baseline, native local-weight MLX inference, embedded QEMU loading, local RFB/QMP/guest tools, and a separate Home Screen CPU probe. Missing/unfinished capabilities stay visible in the interface.
+
+The accepted visual direction uses warm ivory, deep ink, burnt-orange actions, system serif headings and clear native controls. The HTML design artifact is not an embedded browser runtime or a native screenshot.
+
+- [Build profiles, macOS workflow and Windows installation](Docs/BUILD.md)
+- [Architecture and exact boundaries](Docs/ARCHITECTURE.md)
+- [Model comparison and measurement protocol](Docs/MODELS.md)
+- [Actual verification and remaining blockers](Docs/VERIFICATION.md)
+- [Dependency provenance and design references](Docs/SOURCES.md)
+- [Verified UTM artifact inspection](Docs/RUNTIME-ARTIFACT.json)
+- [Durable progress checkpoint](RESUME.md)
+
+From this directory, portable checks run with `python -m unittest discover -s Tests/Portable -v`; native core checks require `swift test`. The prepared GitHub workflow can produce an unsigned IPA after source placement in a user-approved repository. No remote repository or build has been created, and no Apple credentials are in the project.
+
+The current app intentionally pauses the agent and guest CPU when backgrounded. The separate CPU probe measures continued processing; guest/model background continuation is not yet demonstrated. No paid service, remote runtime, JIT, hypervisor, increased-memory or background-GPU entitlement is assumed.
+
+Public source repository: [rtxt007/Orbit](https://github.com/rtxt007/Orbit). The owner authorized publication and free macOS build execution. The [native build workflow](https://github.com/rtxt007/Orbit/actions/workflows/ios-build.yml) is the next compilation gate; a prepared workflow alone is not a successful build.

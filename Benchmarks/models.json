@@ -1,0 +1,25 @@
+{
+  "inspectedDate": "2026-12-13",
+  "candidates": [
+    {
+      "repository": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct-mlx",
+      "error": "<urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>",
+      "phoneBenchmarks": null
+    },
+    {
+      "repository": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+      "error": "<urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>",
+      "phoneBenchmarks": null
+    },
+    {
+      "repository": "mlx-community/Qwen2.5-VL-3B-Instruct-4bit",
+      "error": "<urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>",
+      "phoneBenchmarks": null
+    },
+    {
+      "repository": "lmstudio-community/Qwen3-VL-4B-Instruct-MLX-4bit",
+      "error": "<urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>",
+      "phoneBenchmarks": null
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "kind": "Portable structural checks; not Apple SDK compilation",
+  "counts": {
+    "json": 17,
+    "yaml": 4,
+    "plist": 1,
+    "python": 10,
+    "localMarkdownLinks": 13
+  },
+  "declaredTokenContrast": {
+    "lightInkOnPage": 13.666,
+    "lightSecondaryOnPage": 5.158,
+    "lightSecondaryOnSurface": 5.677,
+    "whiteOnActionFillBothThemes": 5.775,
+    "darkInkOnPage": 16.256,
+    "darkSecondaryOnPage": 9.458,
+    "darkAccentOnPage": 8.302
+  },
+  "sharedCoreEvidence": {
+    "executedTests": 18,
+    "exitCode": 0,
+    "environment": "Official Swift 6.2.4 Linux container on local Windows Docker; not iOS"
+  },
+  "iosCompiled": false,
+  "modelExecuted": false,
+  "phoneTested": false
+}

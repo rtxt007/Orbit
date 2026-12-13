@@ -1,0 +1,42 @@
+{
+  "environment": "Official Swift 6.2.4 Linux container on local Windows Docker; not iOS",
+  "containerDigest": "sha256:27e5cc21c07d96c69772d5ac5051c96fbb5c0ea4732ffcc598f173d8a29e4670",
+  "command": "swift test --scratch-path /build --parallel",
+  "exitCode": 0,
+  "executedXCTestCount": 18,
+  "failures": 0,
+  "tests": [
+    "testFileDiagnosticRequiresBothApprovalsAndVerifiesRealContents",
+    "testChangedObservationInvalidatesApproval",
+    "testDenialDoesNotDispatch",
+    "testTakeoverDiscardsLateInference",
+    "testWriteAheadFailurePreventsExecution",
+    "testCancellationDiscardsLateModelResult",
+    "testProcedureReplaysExactReviewedActionAndRequiresFinalInspection",
+    "testRecoveryNeverReplaysInFlightAction",
+    "testStepBudgetStopsFurtherActions",
+    "testTraversalAndSymlinkEscapeAreRejected",
+    "testGrantIsExactScopedAndExpires",
+    "testMalformedModelOutputIsRejected",
+    "testCheckpointRoundTrip",
+    "testQueuedPingCannotMasqueradeAsCommandResult",
+    "testOtherBootAndMatchingErrorFailClosed",
+    "testPointerAndUnicodeEncoding",
+    "testRawRectanglesConvertBGRAndKeepOtherPixels",
+    "testTruncatedPacketRejected"
+  ],
+  "sourceHashes": {
+    "Sources\\OrbitCore\\AgentEngine.swift": "22834153acba4294675067d1d10bbc1a22abb6d6443969fd04ab1a73f67b33df",
+    "Sources\\OrbitCore\\CheckpointStore.swift": "e74f6cecbfe36820805f04a3134328428cd935d86598176ccea567efa93d6256",
+    "Sources\\OrbitCore\\Contracts.swift": "a4ea1e432a6ad1edf75bc470c8cca0ce9a8bfb337ef85d86db5354fed81838e3",
+    "Sources\\OrbitCore\\FileComputer.swift": "2673dd8c4c847ab9e6027ec2b5840f23659095b378f0222f5ed4f54e3dac2eb0",
+    "Sources\\OrbitCore\\GuestReplyDecoder.swift": "66476eea05dc4a43291b794fe01268480f104cab4864c7b94d6a31022a76366e",
+    "Sources\\OrbitCore\\ModelDecisionDecoder.swift": "7f06af6390641be11fda21841c7ad568a57affc9ae53ccf4dbb2d67c8eca3710",
+    "Sources\\OrbitCore\\Procedure.swift": "776d67bc000c00751240c87e7cf200df75828498580014f30e87293f3ca0de39",
+    "Sources\\OrbitCore\\RFBWire.swift": "6fe7a51c77c284da6f81d8f5e123bdf60fb3f4acef307751ab469b74b457d7c8"
+  },
+  "correctedFailures": [
+    "Symlinked parent of a new file on Linux",
+    "Queued serial response must not be attributed to a new action"
+  ]
+}

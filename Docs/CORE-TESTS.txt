@@ -1,0 +1,47 @@
+[0/1] Planning build
+Building for debugging...
+[0/11] Write sources
+[2/11] Write swift-version-24593BA9C3E375BF.txt
+[4/13] Compiling OrbitCore GuestReplyDecoder.swift
+[5/13] Emitting module OrbitCore
+[6/14] Wrapping AST for OrbitCore for debugging
+[8/18] Compiling OrbitCoreTests RFBWireTests.swift
+[9/18] Compiling OrbitCoreTests GuestReplyDecoderTests.swift
+[10/18] Emitting module OrbitCoreTests
+[11/18] Compiling OrbitCoreTests AgentEngineTests.swift
+[12/19] Wrapping AST for OrbitCoreTests for debugging
+[13/19] /build/x86_64-unknown-linux-gnu/debug/OrbitCorePackageDiscoveredTests.derived/all-discovered-tests.swift
+[14/20] Write sources
+[16/23] Compiling OrbitCorePackageDiscoveredTests all-discovered-tests.swift
+[17/23] Emitting module OrbitCorePackageDiscoveredTests
+[18/23] Compiling OrbitCorePackageDiscoveredTests OrbitCoreTests.swift
+[19/24] /build/x86_64-unknown-linux-gnu/debug/OrbitCorePackageTests.derived/runner.swift
+[20/25] Write sources
+[21/25] Wrapping AST for OrbitCorePackageDiscoveredTests for debugging
+[23/27] Emitting module OrbitCorePackageTests
+[24/27] Compiling OrbitCorePackageTests runner.swift
+[25/27] Write Objects.LinkFileList
+[26/27] Linking OrbitCorePackageTests.xctest
+Build complete! (11.07s)
+[1/18] Testing OrbitCoreTests.AgentEngineTests/testDenialDoesNotDispatch
+[2/18] Testing OrbitCoreTests.RFBWireTests/testRawRectanglesConvertBGRAndKeepOtherPixels
+[3/18] Testing OrbitCoreTests.AgentEngineTests/testChangedObservationInvalidatesApproval
+[4/18] Testing OrbitCoreTests.AgentEngineTests/testTakeoverDiscardsLateInference
+[5/18] Testing OrbitCoreTests.AgentEngineTests/testMalformedModelOutputIsRejected
+[6/18] Testing OrbitCoreTests.AgentEngineTests/testFileDiagnosticRequiresBothApprovalsAndVerifiesRealContents
+[7/18] Testing OrbitCoreTests.AgentEngineTests/testCancellationDiscardsLateModelResult
+[8/18] Testing OrbitCoreTests.GuestReplyDecoderTests/testOtherBootAndMatchingErrorFailClosed
+[9/18] Testing OrbitCoreTests.GuestReplyDecoderTests/testQueuedPingCannotMasqueradeAsCommandResult
+[10/18] Testing OrbitCoreTests.AgentEngineTests/testStepBudgetStopsFurtherActions
+[11/18] Testing OrbitCoreTests.AgentEngineTests/testGrantIsExactScopedAndExpires
+[12/18] Testing OrbitCoreTests.AgentEngineTests/testRecoveryNeverReplaysInFlightAction
+[13/18] Testing OrbitCoreTests.RFBWireTests/testTruncatedPacketRejected
+[14/18] Testing OrbitCoreTests.RFBWireTests/testPointerAndUnicodeEncoding
+[15/18] Testing OrbitCoreTests.AgentEngineTests/testTraversalAndSymlinkEscapeAreRejected
+[16/18] Testing OrbitCoreTests.AgentEngineTests/testProcedureReplaysExactReviewedActionAndRequiresFinalInspection
+[17/18] Testing OrbitCoreTests.AgentEngineTests/testCheckpointRoundTrip
+[18/18] Testing OrbitCoreTests.AgentEngineTests/testWriteAheadFailurePreventsExecution
+◇ Test run started.
+↳ Testing Library Version: 6.2.4 (5ee435b15ad40ec)
+↳ Target Platform: x86_64-unknown-linux-gnu
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

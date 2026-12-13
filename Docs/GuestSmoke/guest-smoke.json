@@ -1,0 +1,27 @@
+{
+  "environment": "Local Linux Docker/QEMU smoke test on Windows; NOT iOS or the phone",
+  "qemuVersion": "QEMU emulator version 11.1.4\nCopyright (c) 2003-2026 Fabrice Bellard and the QEMU Project developers\n",
+  "status": "Guest bridge/file/command round trip and RFB capture passed; visually inspect desktop image",
+  "uname": "exit=0\nLinux orbit 7.3.8-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-12-07 20:36:12 x86_64 Linux\n",
+  "firefoxVersion": "exit=0\nMozilla Firefox 153.8.0esr\n",
+  "write": "Saved smoke-check.txt",
+  "read": "A real local guest file.",
+  "browserProcesses": "exit=0\n2053 2027 1996 1959 1951 1904 1890 1796\n",
+  "windowTitles": "exit=0\n[\"xterm\", \"Orbit local computer check \\u2014 Mozilla Firefox\"]\n",
+  "desktopLogs": "exit=0\n\nERROR: openbox-xdg-autostart requires PyXDG to be installed\ndbus-daemon[1753]: [session uid=1000 pid=1753 pidfd=5] Activating service name='org.a11y.Bus' requested by ':1.0' (uid=1000 pid=1796 comm=\"/usr/lib/firefox-esr/firefox-esr file:///home/orbi\")\ndbus-daemon[1753]: [session uid=1000 pid=1753 pidfd=5] Successfully activated service 'org.a11y.Bus'\n\nX.Org X Server 1.21.1.26\nX Protocol Version 11, Revision 0\nCurrent Operating System: Linux orbit 7.3.8-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-12-07 20:36:12 x86_64\nKernel command line: root=/dev/vda rw console=ttyS0 modules=virtio_pci,virtio_blk,ext4 orbit_nonce=orbit-local-guest-smoke\n \nCurrent version of pixman: 0.46.4\n\tBefore reporting problems, check http://wiki.x.org\n\tto make sure that you have the latest version.\nMarkers: (--) probed, (**) from config file, (==) default setting,\n\t(++) from command line, (!!) notice, (II) informational,\n\t(WW) warning, (EE) error, (NI) not implemented, (??) unknown.\n(==) Log file: \"/var/log/Xorg.0.log\", Time: Sun Dec 13 09:29:20 2026\n(==) Using system config directory \"/usr/share/X11/xorg.conf.d\"\nThe XKEYBOARD keymap compiler (xkbcomp) reports:\n> Warning:          Could not resolve keysym XF86ElectronicPrivacyScreenOn\n> Warning:          Could not resolve keysym XF86ElectronicPrivacyScreenOff\n> Warning:          Could not resolve keysym XF86ActionOnSelection\n> Warning:          Could not resolve keysym XF86ContextualInsert\n> Warning:          Could not resolve keysym XF86ContextualQuery\nErrors from xkbcomp are not fatal to the X server\n",
+  "beforeInput": {
+    "width": 1280,
+    "height": 800,
+    "fixtureFieldRendered": true
+  },
+  "pointerState": {
+    "afterFieldClick": "exit=0\n{\"x\": 399, \"y\": 458, \"buttons\": 0, \"focusWindow\": 6291461}\n",
+    "afterButtonClick": "exit=0\n{\"x\": 699, \"y\": 458, \"buttons\": 0, \"focusWindow\": 6291461}\n"
+  },
+  "controlledFormInput": "RFB click/type/click dispatched. Inspect screenshot for Saved locally: copper kite.",
+  "framebuffer": {
+    "width": 1280,
+    "height": 800,
+    "fixtureFieldRendered": false
+  }
+}

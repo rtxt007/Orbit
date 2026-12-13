@@ -1,0 +1,9 @@
+#!/sbin/openrc-run
+name="Orbit local bridge"
+command="/usr/bin/python3"
+command_args="/usr/local/bin/orbit_guest.py"
+command_background="yes"
+pidfile="/run/orbit-agent.pid"
+output_log="/var/log/orbit-agent.log"
+error_log="/var/log/orbit-agent.log"
+depend() { need localmount; after udev-settle; }

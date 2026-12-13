@@ -1,0 +1,910 @@
+{
+  "artifact": "UTM-SE.ipa",
+  "sha256": "cb640d26b6edf710ef2469c05d88b3a19225ff3a3169fa7a966bd2031fe10330",
+  "bundleIdentifier": "com.utmapp.UTM-SE",
+  "version": "5.0.9",
+  "qemuBinary": {
+    "cpuType": 16777228,
+    "arm64": true,
+    "platform": 2,
+    "iOSDevice": true,
+    "dependencies": [
+      "@rpath/pixman-1.0.framework/pixman-1.0",
+      "/usr/lib/libz.1.dylib",
+      "@rpath/jpeg.62.framework/jpeg.62",
+      "@rpath/epoxy.0.framework/epoxy.0",
+      "@rpath/gio-2.0.0.framework/gio-2.0.0",
+      "@rpath/gobject-2.0.0.framework/gobject-2.0.0",
+      "@rpath/glib-2.0.0.framework/glib-2.0.0",
+      "@rpath/zstd.1.framework/zstd.1",
+      "@rpath/slirp.0.framework/slirp.0",
+      "@rpath/spice-server.1.framework/spice-server.1",
+      "/System/Library/Frameworks/IOSurface.framework/IOSurface",
+      "/System/Library/Frameworks/Metal.framework/Metal",
+      "@rpath/virglrenderer.1.framework/virglrenderer.1",
+      "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+      "@rpath/gmodule-2.0.0.framework/gmodule-2.0.0",
+      "/usr/lib/libbz2.1.0.dylib",
+      "/usr/lib/libSystem.B.dylib",
+      "/usr/lib/libobjc.A.dylib"
+    ]
+  },
+  "embeddingSymbolsPresent": {
+    "qemu_init": true,
+    "qemu_main_loop": true,
+    "qemu_cleanup": true
+  },
+  "vncStringsPresent": true,
+  "qemuResourceCount": 123,
+  "symlinkEntries": [],
+  "frameworkBinaries": [
+    {
+      "name": "phodav-3.0.0.framework/phodav-3.0.0",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/gio-2.0.0.framework/gio-2.0.0",
+        "@rpath/gobject-2.0.0.framework/gobject-2.0.0",
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "/usr/lib/libSystem.B.dylib",
+        "@rpath/soup-3.0.0.framework/soup-3.0.0",
+        "/usr/lib/libz.1.dylib",
+        "@rpath/iconv.2.framework/iconv.2"
+      ]
+    },
+    {
+      "name": "qemu-i386-softmmu.framework/qemu-i386-softmmu",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/pixman-1.0.framework/pixman-1.0",
+        "/usr/lib/libz.1.dylib",
+        "@rpath/jpeg.62.framework/jpeg.62",
+        "@rpath/epoxy.0.framework/epoxy.0",
+        "@rpath/gio-2.0.0.framework/gio-2.0.0",
+        "@rpath/gobject-2.0.0.framework/gobject-2.0.0",
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "@rpath/zstd.1.framework/zstd.1",
+        "@rpath/slirp.0.framework/slirp.0",
+        "@rpath/spice-server.1.framework/spice-server.1",
+        "/System/Library/Frameworks/IOSurface.framework/IOSurface",
+        "/System/Library/Frameworks/Metal.framework/Metal",
+        "@rpath/virglrenderer.1.framework/virglrenderer.1",
+        "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+        "@rpath/gmodule-2.0.0.framework/gmodule-2.0.0",
+        "/usr/lib/libbz2.1.0.dylib",
+        "/usr/lib/libSystem.B.dylib",
+        "/usr/lib/libobjc.A.dylib"
+      ]
+    },
+    {
+      "name": "spice-server.1.framework/spice-server.1",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "@rpath/gio-2.0.0.framework/gio-2.0.0",
+        "@rpath/gobject-2.0.0.framework/gobject-2.0.0",
+        "@rpath/pixman-1.0.framework/pixman-1.0",
+        "@rpath/ssl.1.1.framework/ssl.1.1",
+        "@rpath/crypto.1.1.framework/crypto.1.1",
+        "@rpath/opus.0.framework/opus.0",
+        "@rpath/jpeg.62.framework/jpeg.62",
+        "/usr/lib/libz.1.dylib",
+        "@rpath/gstreamer-1.0.0.framework/gstreamer-1.0.0",
+        "@rpath/gstapp-1.0.0.framework/gstapp-1.0.0",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "gstbase-1.0.0.framework/gstbase-1.0.0",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/gstreamer-1.0.0.framework/gstreamer-1.0.0",
+        "@rpath/gobject-2.0.0.framework/gobject-2.0.0",
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "@rpath/intl.8.framework/intl.8",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "ssl.1.1.framework/ssl.1.1",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/crypto.1.1.framework/crypto.1.1",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "gio-2.0.0.framework/gio-2.0.0",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "@rpath/gobject-2.0.0.framework/gobject-2.0.0",
+        "@rpath/gmodule-2.0.0.framework/gmodule-2.0.0",
+        "/usr/lib/libz.1.dylib",
+        "@rpath/intl.8.framework/intl.8",
+        "/usr/lib/libresolv.9.dylib",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "swtpm.0.framework/swtpm.0",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "@rpath/intl.8.framework/intl.8",
+        "@rpath/crypto.1.1.framework/crypto.1.1",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "vulkan.1.framework/vulkan.1",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib",
+        "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+      ]
+    },
+    {
+      "name": "pixman-1.0.framework/pixman-1.0",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "gstrtsp-1.0.0.framework/gstrtsp-1.0.0",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/gstbase-1.0.0.framework/gstbase-1.0.0",
+        "@rpath/gstreamer-1.0.0.framework/gstreamer-1.0.0",
+        "@rpath/gobject-2.0.0.framework/gobject-2.0.0",
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "@rpath/gio-2.0.0.framework/gio-2.0.0",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "soup-3.0.0.framework/soup-3.0.0",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "@rpath/intl.8.framework/intl.8",
+        "@rpath/gmodule-2.0.0.framework/gmodule-2.0.0",
+        "@rpath/gobject-2.0.0.framework/gobject-2.0.0",
+        "@rpath/gio-2.0.0.framework/gio-2.0.0",
+        "/usr/lib/libsqlite3.dylib",
+        "/usr/lib/libz.1.dylib",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "qemu-riscv64-softmmu.framework/qemu-riscv64-softmmu",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/pixman-1.0.framework/pixman-1.0",
+        "/usr/lib/libz.1.dylib",
+        "@rpath/jpeg.62.framework/jpeg.62",
+        "@rpath/epoxy.0.framework/epoxy.0",
+        "@rpath/gio-2.0.0.framework/gio-2.0.0",
+        "@rpath/gobject-2.0.0.framework/gobject-2.0.0",
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "@rpath/zstd.1.framework/zstd.1",
+        "@rpath/slirp.0.framework/slirp.0",
+        "@rpath/spice-server.1.framework/spice-server.1",
+        "/System/Library/Frameworks/IOSurface.framework/IOSurface",
+        "/System/Library/Frameworks/Metal.framework/Metal",
+        "@rpath/virglrenderer.1.framework/virglrenderer.1",
+        "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+        "@rpath/gmodule-2.0.0.framework/gmodule-2.0.0",
+        "/usr/lib/libbz2.1.0.dylib",
+        "/usr/lib/libSystem.B.dylib",
+        "/usr/lib/libobjc.A.dylib"
+      ]
+    },
+    {
+      "name": "ffi.8.framework/ffi.8",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "gstcontroller-1.0.0.framework/gstcontroller-1.0.0",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/gstreamer-1.0.0.framework/gstreamer-1.0.0",
+        "@rpath/gobject-2.0.0.framework/gobject-2.0.0",
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "png16.16.framework/png16.16",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "/usr/lib/libz.1.dylib",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "gstcheck-1.0.0.framework/gstcheck-1.0.0",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/gstreamer-1.0.0.framework/gstreamer-1.0.0",
+        "@rpath/gobject-2.0.0.framework/gobject-2.0.0",
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "gobject-2.0.0.framework/gobject-2.0.0",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "@rpath/ffi.8.framework/ffi.8",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "qemu-img.framework/qemu-img",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/zstd.1.framework/zstd.1",
+        "/usr/lib/libz.1.dylib",
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "/usr/lib/libbz2.1.0.dylib",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "gstreamer-1.0.0.framework/gstreamer-1.0.0",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/gobject-2.0.0.framework/gobject-2.0.0",
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "@rpath/intl.8.framework/intl.8",
+        "@rpath/gmodule-2.0.0.framework/gmodule-2.0.0",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "MoltenVK.framework/MoltenVK",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "/System/Library/Frameworks/IOSurface.framework/IOSurface",
+        "/System/Library/Frameworks/UIKit.framework/UIKit",
+        "/System/Library/Frameworks/Foundation.framework/Foundation",
+        "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics",
+        "/System/Library/Frameworks/Metal.framework/Metal",
+        "/usr/lib/libc++.1.dylib",
+        "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit",
+        "/System/Library/Frameworks/QuartzCore.framework/QuartzCore",
+        "/usr/lib/libSystem.B.dylib",
+        "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+        "/usr/lib/libobjc.A.dylib"
+      ]
+    },
+    {
+      "name": "GLESv2.framework/GLESv2",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "/System/Library/Frameworks/QuartzCore.framework/QuartzCore",
+        "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics",
+        "/System/Library/Frameworks/Foundation.framework/Foundation",
+        "/System/Library/Frameworks/IOSurface.framework/IOSurface",
+        "/System/Library/Frameworks/Metal.framework/Metal",
+        "/usr/lib/libz.1.dylib",
+        "/usr/lib/libobjc.A.dylib",
+        "/usr/lib/libc++.1.dylib",
+        "/usr/lib/libSystem.B.dylib",
+        "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+      ]
+    },
+    {
+      "name": "qemu-aarch64-softmmu.framework/qemu-aarch64-softmmu",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "/usr/lib/libz.1.dylib",
+        "@rpath/pixman-1.0.framework/pixman-1.0",
+        "@rpath/jpeg.62.framework/jpeg.62",
+        "@rpath/epoxy.0.framework/epoxy.0",
+        "@rpath/gio-2.0.0.framework/gio-2.0.0",
+        "@rpath/gobject-2.0.0.framework/gobject-2.0.0",
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "@rpath/zstd.1.framework/zstd.1",
+        "@rpath/slirp.0.framework/slirp.0",
+        "@rpath/spice-server.1.framework/spice-server.1",
+        "/System/Library/Frameworks/IOSurface.framework/IOSurface",
+        "/System/Library/Frameworks/Metal.framework/Metal",
+        "@rpath/virglrenderer.1.framework/virglrenderer.1",
+        "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+        "@rpath/gmodule-2.0.0.framework/gmodule-2.0.0",
+        "/usr/lib/libbz2.1.0.dylib",
+        "/usr/lib/libSystem.B.dylib",
+        "/usr/lib/libobjc.A.dylib"
+      ]
+    },
+    {
+      "name": "gstaudio-1.0.0.framework/gstaudio-1.0.0",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/gsttag-1.0.0.framework/gsttag-1.0.0",
+        "@rpath/gstbase-1.0.0.framework/gstbase-1.0.0",
+        "@rpath/gstreamer-1.0.0.framework/gstreamer-1.0.0",
+        "@rpath/gobject-2.0.0.framework/gobject-2.0.0",
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "@rpath/intl.8.framework/intl.8",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "crypto.1.1.framework/crypto.1.1",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "slirp.0.framework/slirp.0",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "/usr/lib/libresolv.9.dylib",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "dxmt-native.framework/dxmt-native",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+        "/System/Library/Frameworks/Metal.framework/Metal",
+        "/System/Library/Frameworks/Foundation.framework/Foundation",
+        "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics",
+        "/System/Library/Frameworks/ColorSync.framework/ColorSync",
+        "/System/Library/Frameworks/MetalFX.framework/MetalFX",
+        "/usr/lib/libsqlite3.dylib",
+        "/usr/lib/libSystem.B.dylib",
+        "/usr/lib/libz.1.dylib",
+        "/usr/lib/libc++.1.dylib",
+        "/usr/lib/libobjc.A.dylib"
+      ]
+    },
+    {
+      "name": "qemu-m68k-softmmu.framework/qemu-m68k-softmmu",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/pixman-1.0.framework/pixman-1.0",
+        "/usr/lib/libz.1.dylib",
+        "@rpath/jpeg.62.framework/jpeg.62",
+        "@rpath/epoxy.0.framework/epoxy.0",
+        "@rpath/gio-2.0.0.framework/gio-2.0.0",
+        "@rpath/gobject-2.0.0.framework/gobject-2.0.0",
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "@rpath/zstd.1.framework/zstd.1",
+        "@rpath/slirp.0.framework/slirp.0",
+        "@rpath/spice-server.1.framework/spice-server.1",
+        "/System/Library/Frameworks/IOSurface.framework/IOSurface",
+        "/System/Library/Frameworks/Metal.framework/Metal",
+        "@rpath/virglrenderer.1.framework/virglrenderer.1",
+        "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+        "@rpath/gmodule-2.0.0.framework/gmodule-2.0.0",
+        "/usr/lib/libbz2.1.0.dylib",
+        "/usr/lib/libSystem.B.dylib",
+        "/usr/lib/libobjc.A.dylib"
+      ]
+    },
+    {
+      "name": "glib-2.0.0.framework/glib-2.0.0",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/iconv.2.framework/iconv.2",
+        "@rpath/intl.8.framework/intl.8",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "qemu-ppc64-softmmu.framework/qemu-ppc64-softmmu",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/pixman-1.0.framework/pixman-1.0",
+        "/usr/lib/libz.1.dylib",
+        "@rpath/jpeg.62.framework/jpeg.62",
+        "@rpath/epoxy.0.framework/epoxy.0",
+        "@rpath/gio-2.0.0.framework/gio-2.0.0",
+        "@rpath/gobject-2.0.0.framework/gobject-2.0.0",
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "@rpath/zstd.1.framework/zstd.1",
+        "@rpath/slirp.0.framework/slirp.0",
+        "@rpath/spice-server.1.framework/spice-server.1",
+        "/System/Library/Frameworks/IOSurface.framework/IOSurface",
+        "/System/Library/Frameworks/Metal.framework/Metal",
+        "@rpath/virglrenderer.1.framework/virglrenderer.1",
+        "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+        "@rpath/gmodule-2.0.0.framework/gmodule-2.0.0",
+        "/usr/lib/libbz2.1.0.dylib",
+        "/usr/lib/libSystem.B.dylib",
+        "/usr/lib/libobjc.A.dylib"
+      ]
+    },
+    {
+      "name": "gstrtp-1.0.0.framework/gstrtp-1.0.0",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/gstbase-1.0.0.framework/gstbase-1.0.0",
+        "@rpath/gstreamer-1.0.0.framework/gstreamer-1.0.0",
+        "@rpath/gobject-2.0.0.framework/gobject-2.0.0",
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "gstsdp-1.0.0.framework/gstsdp-1.0.0",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/gstrtp-1.0.0.framework/gstrtp-1.0.0",
+        "@rpath/gstreamer-1.0.0.framework/gstreamer-1.0.0",
+        "@rpath/gobject-2.0.0.framework/gobject-2.0.0",
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "/usr/lib/libSystem.B.dylib",
+        "@rpath/gio-2.0.0.framework/gio-2.0.0"
+      ]
+    },
+    {
+      "name": "epoxy.0.framework/epoxy.0",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "gthread-2.0.0.framework/gthread-2.0.0",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "gsttag-1.0.0.framework/gsttag-1.0.0",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/gstbase-1.0.0.framework/gstbase-1.0.0",
+        "@rpath/gstreamer-1.0.0.framework/gstreamer-1.0.0",
+        "@rpath/gobject-2.0.0.framework/gobject-2.0.0",
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "@rpath/intl.8.framework/intl.8",
+        "/usr/lib/libSystem.B.dylib",
+        "/usr/lib/libz.1.dylib"
+      ]
+    },
+    {
+      "name": "gpg-error.0.framework/gpg-error.0",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/intl.8.framework/intl.8",
+        "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "gstapp-1.0.0.framework/gstapp-1.0.0",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/gstbase-1.0.0.framework/gstbase-1.0.0",
+        "@rpath/gstreamer-1.0.0.framework/gstreamer-1.0.0",
+        "@rpath/gobject-2.0.0.framework/gobject-2.0.0",
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "spice-client-glib-2.0.8.framework/spice-client-glib-2.0.8",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib",
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "@rpath/intl.8.framework/intl.8",
+        "@rpath/pixman-1.0.framework/pixman-1.0",
+        "@rpath/ssl.1.1.framework/ssl.1.1",
+        "@rpath/crypto.1.1.framework/crypto.1.1",
+        "@rpath/opus.0.framework/opus.0",
+        "@rpath/gio-2.0.0.framework/gio-2.0.0",
+        "@rpath/gobject-2.0.0.framework/gobject-2.0.0",
+        "@rpath/jpeg.62.framework/jpeg.62",
+        "/usr/lib/libz.1.dylib",
+        "@rpath/json-glib-1.0.0.framework/json-glib-1.0.0",
+        "@rpath/phodav-3.0.0.framework/phodav-3.0.0",
+        "@rpath/soup-3.0.0.framework/soup-3.0.0",
+        "@rpath/gstreamer-1.0.0.framework/gstreamer-1.0.0",
+        "@rpath/gstbase-1.0.0.framework/gstbase-1.0.0",
+        "@rpath/gstapp-1.0.0.framework/gstapp-1.0.0",
+        "@rpath/gstaudio-1.0.0.framework/gstaudio-1.0.0",
+        "@rpath/gstvideo-1.0.0.framework/gstvideo-1.0.0"
+      ]
+    },
+    {
+      "name": "qemu-x86_64-softmmu.framework/qemu-x86_64-softmmu",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/pixman-1.0.framework/pixman-1.0",
+        "/usr/lib/libz.1.dylib",
+        "@rpath/jpeg.62.framework/jpeg.62",
+        "@rpath/epoxy.0.framework/epoxy.0",
+        "@rpath/gio-2.0.0.framework/gio-2.0.0",
+        "@rpath/gobject-2.0.0.framework/gobject-2.0.0",
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "@rpath/zstd.1.framework/zstd.1",
+        "@rpath/slirp.0.framework/slirp.0",
+        "@rpath/spice-server.1.framework/spice-server.1",
+        "/System/Library/Frameworks/IOSurface.framework/IOSurface",
+        "/System/Library/Frameworks/Metal.framework/Metal",
+        "@rpath/virglrenderer.1.framework/virglrenderer.1",
+        "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+        "@rpath/gmodule-2.0.0.framework/gmodule-2.0.0",
+        "/usr/lib/libbz2.1.0.dylib",
+        "/usr/lib/libSystem.B.dylib",
+        "/usr/lib/libobjc.A.dylib"
+      ]
+    },
+    {
+      "name": "intl.8.framework/intl.8",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/iconv.2.framework/iconv.2",
+        "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+        "/System/Library/Frameworks/CoreServices.framework/CoreServices",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "gstallocators-1.0.0.framework/gstallocators-1.0.0",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/gstreamer-1.0.0.framework/gstreamer-1.0.0",
+        "@rpath/gobject-2.0.0.framework/gobject-2.0.0",
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "iconv.2.framework/iconv.2",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "vulkan_kosmickrisp.framework/vulkan_kosmickrisp",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "/usr/lib/libz.1.dylib",
+        "/usr/lib/libSystem.B.dylib",
+        "@rpath/zstd.1.framework/zstd.1",
+        "/System/Library/Frameworks/QuartzCore.framework/QuartzCore",
+        "/System/Library/Frameworks/Metal.framework/Metal",
+        "/System/Library/Frameworks/Foundation.framework/Foundation",
+        "/usr/lib/libexpat.1.dylib",
+        "/usr/lib/libc++.1.dylib",
+        "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+        "/usr/lib/libobjc.A.dylib"
+      ]
+    },
+    {
+      "name": "gstriff-1.0.0.framework/gstriff-1.0.0",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/gstaudio-1.0.0.framework/gstaudio-1.0.0",
+        "@rpath/gsttag-1.0.0.framework/gsttag-1.0.0",
+        "@rpath/gstreamer-1.0.0.framework/gstreamer-1.0.0",
+        "@rpath/gobject-2.0.0.framework/gobject-2.0.0",
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "gmodule-2.0.0.framework/gmodule-2.0.0",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "gstpbutils-1.0.0.framework/gstpbutils-1.0.0",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/gstvideo-1.0.0.framework/gstvideo-1.0.0",
+        "@rpath/gstaudio-1.0.0.framework/gstaudio-1.0.0",
+        "@rpath/gsttag-1.0.0.framework/gsttag-1.0.0",
+        "@rpath/gstbase-1.0.0.framework/gstbase-1.0.0",
+        "@rpath/gstreamer-1.0.0.framework/gstreamer-1.0.0",
+        "@rpath/gobject-2.0.0.framework/gobject-2.0.0",
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "@rpath/intl.8.framework/intl.8",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "qemu-ppc-softmmu.framework/qemu-ppc-softmmu",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/pixman-1.0.framework/pixman-1.0",
+        "/usr/lib/libz.1.dylib",
+        "@rpath/jpeg.62.framework/jpeg.62",
+        "@rpath/epoxy.0.framework/epoxy.0",
+        "@rpath/gio-2.0.0.framework/gio-2.0.0",
+        "@rpath/gobject-2.0.0.framework/gobject-2.0.0",
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "@rpath/zstd.1.framework/zstd.1",
+        "@rpath/slirp.0.framework/slirp.0",
+        "@rpath/spice-server.1.framework/spice-server.1",
+        "/System/Library/Frameworks/IOSurface.framework/IOSurface",
+        "/System/Library/Frameworks/Metal.framework/Metal",
+        "@rpath/virglrenderer.1.framework/virglrenderer.1",
+        "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+        "@rpath/gmodule-2.0.0.framework/gmodule-2.0.0",
+        "/usr/lib/libbz2.1.0.dylib",
+        "/usr/lib/libSystem.B.dylib",
+        "/usr/lib/libobjc.A.dylib"
+      ]
+    },
+    {
+      "name": "gstnet-1.0.0.framework/gstnet-1.0.0",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/gstreamer-1.0.0.framework/gstreamer-1.0.0",
+        "@rpath/gio-2.0.0.framework/gio-2.0.0",
+        "@rpath/gobject-2.0.0.framework/gobject-2.0.0",
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "gstfft-1.0.0.framework/gstfft-1.0.0",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "EGL.framework/EGL",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "/usr/lib/libc++.1.dylib",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "opus.0.framework/opus.0",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "zstd.1.framework/zstd.1",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "gstvideo-1.0.0.framework/gstvideo-1.0.0",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/gstbase-1.0.0.framework/gstbase-1.0.0",
+        "@rpath/gstreamer-1.0.0.framework/gstreamer-1.0.0",
+        "@rpath/gobject-2.0.0.framework/gobject-2.0.0",
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "json-glib-1.0.0.framework/json-glib-1.0.0",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/gio-2.0.0.framework/gio-2.0.0",
+        "@rpath/gobject-2.0.0.framework/gobject-2.0.0",
+        "@rpath/glib-2.0.0.framework/glib-2.0.0",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "gcrypt.20.framework/gcrypt.20",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "@rpath/gpg-error.0.framework/gpg-error.0",
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "jpeg.62.framework/jpeg.62",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ]
+    },
+    {
+      "name": "virglrenderer.1.framework/virglrenderer.1",
+      "cpuType": 16777228,
+      "arm64": true,
+      "platform": 2,
+      "iOSDevice": true,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib",
+        "@rpath/epoxy.0.framework/epoxy.0",
+        "/System/Library/Frameworks/Metal.framework/Metal",
+        "@rpath/vulkan.1.framework/vulkan.1",
+        "/usr/lib/libobjc.A.dylib"
+      ]
+    }
+  ],
+  "missingDependencyPaths": [],
+  "verification": "Archive bytes/metadata inspected only. No native load, compilation, execution or boot."
+}

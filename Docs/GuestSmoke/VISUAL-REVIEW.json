@@ -1,0 +1,24 @@
+{
+  "grade": "Passed by visual inspection of actual before/type/result framebuffer images",
+  "environment": "Linux QEMU in local Windows Docker, not iOS, not an AI-driven run",
+  "observedTypedValue": "copper kite",
+  "observedResult": "Saved locally: copper kite",
+  "persistenceAfterReloadTested": false,
+  "phoneTested": false,
+  "modelExecuted": false,
+  "timing": {
+    "pointerDwellSeconds": 1,
+    "keyDwellMilliseconds": 150,
+    "afterClickSettleSeconds": 3,
+    "afterTypeSettleSeconds": 3,
+    "finalSettleSeconds": 5
+  },
+  "screenshotsSHA256": {
+    "guest-after-click.png": "a2fbb34c1dc70095fb1008be5a3ba4719e4a859f4b9a443d7b94c8cc1ae2d097",
+    "guest-after-type.png": "9dc55e8e6bb6d4206df991a483923c322b5967c84d47dd02c4d057c7115d82f7",
+    "guest-before-input.png": "94d54a8b8b825b829abd57b1769da2e1f7bfaa627fd3620194b303607ea338f8",
+    "guest-linux-desktop.png": "605b628f73fb8917cab92d54e8dd57b70056c88137a9502d7c1888305aa6d90b"
+  },
+  "harnessSourceSHA256": "c6964672316dd2e229a854546809a0dcd6697f8551df861b105fc3d343b04d77",
+  "nativeAdapterStatus": "Same conservative event pacing authored and grammar parsed; Apple SDK/native input execution untested"
+}

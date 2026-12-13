@@ -1,0 +1,83 @@
+name: Native iPhone feasibility build
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        type: choice
+        options: [foundation, open-model, computer]
+        default: open-model
+        description: Native build profile
+      guest_run_id:
+        description: Completed Guest image workflow run ID, required for computer profile
+        required: false
+      utm_se_sha256:
+        description: Independently verified SHA256 of pinned UTM.SE.ipa, required for computer profile
+        required: false
+        default: cb640d26b6edf710ef2469c05d88b3a19225ff3a3169fa7a966bd2031fe10330
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      PROFILE: ${{ inputs.profile }}
+      UTM_SHA256: ${{ inputs.utm_se_sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record toolchain
+        run: |
+          mkdir -p build
+          xcodebuild -version | tee build/toolchain.txt
+          xcrun swift --version | tee -a build/toolchain.txt
+          sw_vers | tee -a build/toolchain.txt
+      - name: Install project generator
+        run: |
+          brew install xcodegen
+          python3 -m venv build/venv
+          build/venv/bin/pip install PyYAML==6.0.3
+          xcodegen --version | tee -a build/toolchain.txt
+      - name: Test shared native controller
+        run: swift test --parallel 2>&1 | tee build/core-tests.txt
+      - uses: actions/download-artifact@v4
+        if: inputs.profile == 'computer'
+        with:
+          name: orbit-guest-boot
+          run-id: ${{ inputs.guest_run_id }}
+          github-token: ${{ github.token }}
+          path: build/GuestBoot
+      - name: Stage pinned interpreter runtime
+        if: inputs.profile == 'computer'
+        run: |
+          test -n "$UTM_SHA256"
+          curl --fail --location --proto '=https' --tlsv1.2 https://github.com/utmapp/UTM/releases/download/v5.0.9-2/UTM-SE.ipa --output build/UTM-SE.ipa
+          build/venv/bin/python tools/stage_runtime.py --ipa build/UTM-SE.ipa --sha256 "$UTM_SHA256" --guest-boot build/GuestBoot --output Runtime
+          bash tools/check_runtime_macos.sh Runtime | tee build/runtime-linkage.txt
+      - name: Generate native project
+        run: |
+          build/venv/bin/python tools/configure_project.py --profile "$PROFILE"
+          xcodegen generate --spec project.generated.yml
+      - name: Resolve and compile unsigned device app
+        run: |
+          set -o pipefail
+          xcodebuild -project Orbit.xcodeproj -scheme Orbit -resolvePackageDependencies -skipPackagePluginValidation
+          xcodebuild -project Orbit.xcodeproj -scheme Orbit -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build/DerivedData -skipPackagePluginValidation CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build/native-build.txt
+      - name: Package reviewable unsigned IPA
+        run: |
+          mkdir -p build/Payload
+          cp -R build/DerivedData/Build/Products/Release-iphoneos/Orbit.app build/Payload/
+          cd build
+          zip -qry Orbit-unsigned.ipa Payload
+          shasum -a 256 Orbit-unsigned.ipa > IPA-SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Orbit-${{ inputs.profile }}-build-evidence
+          path: |
+            build/Orbit-unsigned.ipa
+            build/IPA-SHA256SUMS
+            build/*.txt
+            Orbit.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+            Runtime/runtime-provenance.json
+          retention-days: 1

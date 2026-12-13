@@ -1,0 +1,17 @@
+.DS_Store
+.build/
+build/
+Runtime/
+*.xcodeproj/
+project.generated.yml
+.swiftpm/
+*.ipa
+*.xcarchive/
+__pycache__/
+*.pyc
+Models/
+*.safetensors
+*.img
+*.img.gz
+*.tar
+*.tgz
