@@ -24,7 +24,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y e2fsprogs
           sudo bash Guest/build-image.sh build/guest
-          sudo gzip -c build/guest/rootfs.img > build/guest/rootfs.img.gz
+      - name: Compress optional disk artifact
+        if: inputs.upload_disk
+        run: sudo gzip --keep build/guest/rootfs.img
       - uses: actions/upload-artifact@v4
         with:
           name: orbit-guest-boot
