@@ -20,7 +20,7 @@ The accepted visual direction uses warm ivory, deep ink, burnt-orange actions, s
 - [Verified UTM artifact inspection](Docs/RUNTIME-ARTIFACT.json)
 - [Durable progress checkpoint](RESUME.md)
 
-From this directory, portable checks run with `python -m unittest discover -s Tests/Portable -v`; native core checks require `swift test`. Authorized native build attempts are running in the public repository. Both unsigned IPAs are saved locally with checksums and archive inspection. No Apple credentials are in the project.
+From this directory, portable checks run with `python -m unittest discover -s Tests/Portable -v`; native core checks require `swift test`. Native builds completed successfully in the public repository. Both unsigned IPAs are saved locally with checksums and archive inspection. No Apple credentials are in the project.
 
 The current app intentionally pauses the agent and guest CPU when backgrounded. The separate CPU probe measures continued processing; guest/model background continuation is not yet demonstrated. No paid service, remote runtime, JIT, hypervisor, increased-memory or background-GPU entitlement is assumed.
 

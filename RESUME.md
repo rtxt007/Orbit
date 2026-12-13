@@ -73,7 +73,7 @@ Windows installation: official AltServer/AltStore and Microsoft Store iTunes gui
 
 ## Ordered remaining work
 
-1. Finish publishing current documentation/evidence and regenerate source ZIP/checksum. App source in delivered IPA is the successful revision above; later documentation/inspection-helper changes do not alter it.
+1. DONE: current documentation/evidence published to main and111-file source ZIP/checksum regenerated. App source in delivered IPA is the successful revision above; later documentation/inspection-helper changes do not alter it. Next action is step2, personal installation; no build or task approval is waiting.
 2. Personal sign/install on physical iPhone; retain exact install/provisioning errors. Start with file diagnostic and denial/recovery checks, then actual embedded guest boot/live view/manual input/commands/files. No claim that compile proves dynamic loading.
 3. On a reachable Hugging Face connection, run the pinned downloader from Docs/BUILD.md, verify complete manifest and transfer model. Compare500M/2B/3B/4B candidates with the same observations/goals. No model or benchmark has run yet.
 4. Run the generic model+desktop observe/action/check loop; independently inspect actual form/file outcomes, takeover, interventions, checkpoints and uncertain effects. Record exact device/OS/debugger status, cold/warm latency, MLX/process memory, heat/errors and reliability limits.
