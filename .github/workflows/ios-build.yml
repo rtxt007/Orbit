@@ -1,5 +1,7 @@
 name: Native iPhone feasibility build
 on:
+  push:
+    branches: [build/foundation, build/computer]
   workflow_dispatch:
     inputs:
       profile:
@@ -17,13 +19,18 @@ on:
 permissions:
   contents: read
   actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.profile || github.ref_name }}
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: macos-26
     timeout-minutes: 60
     env:
-      PROFILE: ${{ inputs.profile }}
-      UTM_SHA256: ${{ inputs.utm_se_sha256 }}
+      PROFILE: ${{ inputs.profile || (github.ref_name == 'build/foundation' && 'foundation' || 'computer') }}
+      # This first feasibility snapshot uses the verified guest build. Refresh after artifact expiry.
+      GUEST_RUN_ID: ${{ inputs.guest_run_id || '49116832283' }}
+      UTM_SHA256: ${{ inputs.utm_se_sha256 || 'cb640d26b6edf710ef2469c05d88b3a19225ff3a3169fa7a966bd2031fe10330' }}
     steps:
       - uses: actions/checkout@v4
       - name: Record toolchain
@@ -41,14 +48,14 @@ jobs:
       - name: Test shared native controller
         run: swift test --parallel 2>&1 | tee build/core-tests.txt
       - uses: actions/download-artifact@v4
-        if: inputs.profile == 'computer'
+        if: env.PROFILE == 'computer'
         with:
           name: orbit-guest-boot
-          run-id: ${{ inputs.guest_run_id }}
+          run-id: ${{ env.GUEST_RUN_ID }}
           github-token: ${{ github.token }}
           path: build/GuestBoot
       - name: Stage pinned interpreter runtime
-        if: inputs.profile == 'computer'
+        if: env.PROFILE == 'computer'
         run: |
           test -n "$UTM_SHA256"
           curl --fail --location --proto '=https' --tlsv1.2 https://github.com/utmapp/UTM/releases/download/v5.0.9-2/UTM-SE.ipa --output build/UTM-SE.ipa
@@ -59,7 +66,7 @@ jobs:
           build/venv/bin/python tools/configure_project.py --profile "$PROFILE"
           xcodegen generate --spec project.generated.yml
       - name: Record public model metadata without downloading weights
-        if: inputs.profile != 'foundation'
+        if: env.PROFILE != 'foundation'
         run: python3 tools/probe_models.py --output build/model-candidates.json
       - name: Resolve and compile unsigned device app
         run: |
@@ -84,17 +91,18 @@ jobs:
           files += list(Path('build').glob('*.json'))
           files += [Path(p) for p in ['build/Orbit-unsigned.ipa', 'build/IPA-SHA256SUMS', 'Orbit.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved', 'Runtime/runtime-provenance.json']]
           total = sum(p.stat().st_size for p in files if p.is_file())
-          allowed = total <= 400_000_000
+          limit = 40_000_000 if os.environ['PROFILE'] == 'foundation' else 400_000_000
+          allowed = total <= limit
           with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
               output.write('allowed=' + str(allowed).lower() + '\n')
-          print('Requested artifact bytes:', total, 'Limit: 400000000; retention: one day')
+          print('Requested artifact bytes:', total, 'Limit:', limit, 'Retention: one day')
           if not allowed:
               raise SystemExit('Artifact exceeds the bounded free-storage experiment. Upload withheld.')
           PY
       - uses: actions/upload-artifact@v4
         if: always() && steps.storage_guard.outputs.allowed == 'true'
         with:
-          name: Orbit-${{ inputs.profile }}-build-evidence
+          name: Orbit-${{ env.PROFILE }}-build-evidence
           path: |
             build/Orbit-unsigned.ipa
             build/IPA-SHA256SUMS
