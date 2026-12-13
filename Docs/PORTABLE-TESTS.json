@@ -1,8 +1,8 @@
 {
   "environment": "Windows host, Python 3.13; not iOS",
   "command": "python -m unittest discover -s Tests/Portable -v",
-  "totalTests": 11,
-  "passed": 10,
+  "totalTests": 12,
+  "passed": 11,
   "skipped": 1,
   "skipReason": "Windows symlink permission unavailable",
   "exitCode": 0,

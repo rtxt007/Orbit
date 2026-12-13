@@ -5,13 +5,14 @@ import hashlib
 from pathlib import Path
 import zipfile
 
-EXCLUDED = {".git", ".build", "build", "Runtime", "__pycache__", ".swiftpm", "DerivedData"}
+EXCLUDED = {".git", ".build", "build", "__pycache__", ".swiftpm", "DerivedData"}
 
 
 def package(root, destination):
     if root == destination or root in destination.parents:
         raise ValueError("Archive destination must be outside the source directory")
     files = [path for path in root.rglob("*") if path.is_file()
+             and path.relative_to(root).parts[0] != "Runtime"
              and not any(part in EXCLUDED for part in path.relative_to(root).parts)
              and path.name != "project.generated.yml"
              and path.suffix not in {".pyc", ".safetensors", ".ipa", ".img", ".gz", ".part"}]

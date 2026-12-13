@@ -9,7 +9,7 @@ public actor AgentEngine {
     private var generation = 0
     private var busy = false
     private var updatesContinuation: AsyncStream<RunSnapshot>.Continuation?
-    private var observationContinuation: AsyncStream<Observation>.Continuation?
+    private var observationContinuation: AsyncStream<ComputerObservation>.Continuation?
 
     public init(computer: any Computer, model: any LocalModel, store: any CheckpointStore, stepLimit: Int = 30, initialMemory: [MemoryEntry] = []) {
         self.computer = computer; self.model = model; self.store = store; self.stepLimit = stepLimit
@@ -23,13 +23,13 @@ public actor AgentEngine {
         pair.continuation.yield(state)
         return pair.stream
     }
-    public func observations() -> AsyncStream<Observation> {
-        let pair = AsyncStream.makeStream(of: Observation.self, bufferingPolicy: .bufferingNewest(1))
+    public func observations() -> AsyncStream<ComputerObservation> {
+        let pair = AsyncStream.makeStream(of: ComputerObservation.self, bufferingPolicy: .bufferingNewest(1))
         observationContinuation?.finish()
         observationContinuation = pair.continuation
         return pair.stream
     }
-    private func look() async throws -> Observation {
+    private func look() async throws -> ComputerObservation {
         let observation = try await computer.observe()
         observationContinuation?.yield(observation)
         return observation

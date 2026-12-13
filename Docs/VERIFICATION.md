@@ -2,11 +2,15 @@
 
 ## Executed
 
+- The owner authorized public source publication and free macOS builds. [Repository](https://github.com/rtxt007/Orbit) created and source uploaded. **18 shared XCTest cases also passed on actual macOS/Xcode26.6, Apple Swift6.3.3**, with raw toolchain/core evidence in `CI/`. This is still not iOS app execution.
+- [Guest CI run](https://github.com/rtxt007/Orbit/actions/runs/49116832283) passed: all portable tests on Linux, image/rootfs generation and boot artifact upload. Earlier runs exposed optional gzip redirection and root-only initramfs export permissions; both were corrected. The downloaded CI kernel matches the locally tested kernel; initramfs rebuild hash is recorded separately.
+- The first native app compiler check exposed an overly broad source ZIP filter that omitted `App/Runtime`, plus a collision between the core `Observation` type and Apple's Observation module. The filter now excludes only root `Runtime` binaries and has a passing source-content regression test. Core type renamed to `ComputerObservation`; all18 core tests passed again on Linux. Native app rerun is still needed. A dependency macro trust blocker was resolved by a direct local tokenizer adapter, with upstream MIT attribution, rather than adding a global macro-validation bypass.
+
 - **18 shared Swift XCTest cases passed** after actual compilation under official Swift 6.2.4 on local Linux Docker. The first run exposed a real symlink-parent escape; it was fixed and rerun. A later real serial test exposed queued response carry-over; the decoder/correlation fix has passing regression coverage. Latest raw output: `CORE-TESTS.txt`. This is shared-core execution, not Apple SDK/UI compilation.
 - Native app and MLX adapter Swift grammar parsed successfully; the actual optional MLX package manifest type-checked/evaluated with Swift Package Manager. `SWIFT-SYNTAX.txt` records the result. Apple framework types, Metal compilation and package binary linking remain unverified.
 - Public upstream source inspection: pinned UTM, MLX LM and Tokenizers manifests/interfaces.
 - Official interpreter-only UTM SE IPA downloaded, SHA256 matched to the release's published digest. Actual archive parsed without execution: 56 framework binaries all arm64/iOS-device, expected QEMU entry-point symbol names, 123 qemu data resources, no symlinks, and no missing bundled `@rpath` dependency file paths in the complete artifact. Full details: `RUNTIME-ARTIFACT.json`.
-- Portable Python suite: **11 tests, 10 passed and 1 skipped** on Windows. Tests exercise real guest-service file create/reopen, overwrite refusal, size/UTF-8/path/nonce/tool validation, command-dispatch isolation and build input guards. Symlink escape test skipped because this Windows execution did not have symlink privilege. CI will run it on Linux.
+- Portable Python suite now has **12 tests, 11 passed and 1 skipped** on Windows, including the source-archive regression. Tests exercise real guest-service file create/reopen, overwrite refusal, size/UTF-8/path/nonce/tool validation, command-dispatch isolation and build input guards. Symlink escape test skipped because this Windows execution did not have symlink privilege. Earlier Linux CI ran the complete then-current suite including symlink successfully.
 - Initial Windows-only `os.geteuid` failure corrected; suite rerun successfully. No Linux guest command was executed on the Windows host; the command forwarding test injects a controlled runner.
 - Guest bridge tests also executed inside Linux: **7/7 passed**, including symlink escape validation.
 - Docker Desktop was started with approval. The real Alpine desktop image and raw rootfs/kernel/initramfs data now build on this Windows computer. Build/boot tests found and corrected Docker-managed file writes, missing device startup and root remount/container-marker setup. Current data is version 2; version 1 is superseded.
@@ -15,7 +19,7 @@
 - Runtime staging actually executed with real version-2 kernel/initramfs input: **49 retained framework bundles** plus firmware and boot data. This validates staging, not dynamic loading.
 - Semantic color assets and original app icon generated. Design board rendered with headless Edge and visually inspected. The design board is a HTML fixture rendering, not a native screenshot.
 - Local project/package/workflow/source review and portable format/link/token checks are recorded in `SOURCE-CHECKS.json` after the final packaging pass.
-- Connected GitHub repositories were read; no Orbit repository was found among accessible repositories. No repository was changed, created, published or dispatched.
+- Public repository creation, source commits and workflow dispatch occurred only after explicit user authorization. No Apple credentials or model weights were published.
 
 ## Authored, not executed on iOS
 
@@ -38,6 +42,6 @@
 
 ## Next gate
 
-Run the prepared macOS `open-model` build in a user-approved GitHub repository, fix the real compiler/test results, then build guest data and the computer profile. Public publication requires explicit authorization; private runner usage must remain within authorized free allowance. The local work is ready for this concrete next action. User signing stays local in the official Windows installer, after a real IPA exists.
+Collect the current macOS builds, fix actual compiler results and build the computer profile using successful guest run49116832283. Publication/free build authorization is already granted; do not request it again. User signing stays local in the official Windows installer, after a real IPA exists.
 
 The current app intentionally pauses the agent and guest CPU on background. The CPU-only continued-processing check is separate. Background guest+model continuation, GPU entitlement eligibility and long-running reliability are unresolved experiments, not supported claims.

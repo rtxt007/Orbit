@@ -23,7 +23,7 @@ public actor FileComputer: Computer {
         guard result.path.hasPrefix(root.path + "/"), result != root else { throw AgentError.pathEscape }
         return result
     }
-    public func observe() throws -> Observation {
+    public func observe() throws -> ComputerObservation {
         let names = try FileManager.default.contentsOfDirectory(atPath: root.path).sorted()
         guard names.count <= 100 else { throw AgentError.unavailable("The file diagnostic supports at most 100 files. Move older diagnostic files out before continuing.") }
         var entries: [String] = []
@@ -35,7 +35,7 @@ public actor FileComputer: Computer {
             entries.append("\(name)|\(bytes.base64EncodedString())")
         }
         let listing = entries.joined(separator: "\n")
-        return Observation(revision: listing, text: "Native file diagnostic. Files:\n" + names.joined(separator: "\n"))
+        return ComputerObservation(revision: listing, text: "Native file diagnostic. Files:\n" + names.joined(separator: "\n"))
     }
     public func execute(_ action: ToolAction) throws -> ToolResult {
         try action.validate()

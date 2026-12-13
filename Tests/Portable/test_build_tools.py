@@ -12,6 +12,21 @@ def module(name):
     return loaded
 
 class BuildToolTests(unittest.TestCase):
+    def test_source_archive_retains_app_runtime_and_hidden_workflows(self):
+        packager = module("package_source")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)/"source"
+            for name in ["App/Runtime/Computer.swift", ".github/workflows/ios-build.yml", "Runtime/Frameworks/QEMU.framework/QEMU"]:
+                path = root/name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("fixture")
+            destination = Path(directory)/"source.zip"
+            packager.package(root, destination)
+            with zipfile.ZipFile(destination) as archive:
+                self.assertIn("Orbit/App/Runtime/Computer.swift", archive.namelist())
+                self.assertIn("Orbit/.github/workflows/ios-build.yml", archive.namelist())
+                self.assertFalse(any(name.startswith("Orbit/Runtime/") for name in archive.namelist()))
+
     def test_runtime_archive_traversal_is_rejected(self):
         stage = module("stage_runtime")
         with tempfile.TemporaryDirectory() as directory:

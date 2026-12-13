@@ -58,6 +58,9 @@ jobs:
         run: |
           build/venv/bin/python tools/configure_project.py --profile "$PROFILE"
           xcodegen generate --spec project.generated.yml
+      - name: Record public model metadata without downloading weights
+        if: inputs.profile != 'foundation'
+        run: python3 tools/probe_models.py --output build/model-candidates.json
       - name: Resolve and compile unsigned device app
         run: |
           set -o pipefail
@@ -78,6 +81,7 @@ jobs:
           from pathlib import Path
           import os
           files = list(Path('build').glob('*.txt'))
+          files += list(Path('build').glob('*.json'))
           files += [Path(p) for p in ['build/Orbit-unsigned.ipa', 'build/IPA-SHA256SUMS', 'Orbit.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved', 'Runtime/runtime-provenance.json']]
           total = sum(p.stat().st_size for p in files if p.is_file())
           allowed = total <= 400_000_000
@@ -95,6 +99,7 @@ jobs:
             build/Orbit-unsigned.ipa
             build/IPA-SHA256SUMS
             build/*.txt
+            build/*.json
             Orbit.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
             Runtime/runtime-provenance.json
           retention-days: 1

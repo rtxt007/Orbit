@@ -38,7 +38,7 @@ public struct ToolAction: Codable, Sendable, Equatable, Identifiable {
     }
 }
 
-public struct Observation: Codable, Sendable, Equatable {
+public struct ComputerObservation: Codable, Sendable, Equatable {
     public var revision: String
     public var text: String
     public var screenshotPNG: Data?
@@ -62,7 +62,7 @@ public enum Decision: Sendable {
 
 public struct ModelContext: Sendable {
     public let goal: String
-    public let observation: Observation
+    public let observation: ComputerObservation
     public let results: [ToolResult]
     public let approvedMemory: [MemoryEntry]
 }
@@ -77,7 +77,7 @@ public protocol LocalModel: Sendable {
 public protocol Computer: Sendable {
     var identifier: String { get }
     var supportedTools: Set<ToolKind> { get }
-    func observe() async throws -> Observation
+    func observe() async throws -> ComputerObservation
     func execute(_ action: ToolAction) async throws -> ToolResult
 }
 

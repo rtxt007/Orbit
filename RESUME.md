@@ -8,7 +8,7 @@ Source paths are repository-relative. Full local workspace/owning-thread metadat
 
 The product is a general-purpose LOCAL AI agent PLUS ITS OWN graphical computer: browser, files, terminal, potentially installed software, observation/action/check loop, live view and takeover. Form filling and newsletters are examples, not scope limits. Native open-weights inference runs outside the guest on the same phone. No remote-runtime or webview substitution.
 
-User owns iPhone17 Pro, reports iOS27.2.1; Windows only. Personal developer installation first is acceptable. Implementation is authorized. No public repository, publication, build dispatch, purchase, paid usage or signing-secret transfer authorized. Connected GitHub was read; no Orbit repo found. Do not ask username or expose other repo names. Hosted macOS is compilation infrastructure only.
+User owns iPhone17 Pro, reports iOS27.2.1; Windows only. Personal developer installation first is acceptable. Implementation is authorized. Public Orbit source publication and free macOS build execution are now explicitly authorized and underway. Purchases, paid usage and signing-secret transfer remain unauthorized. Do not ask username or expose other repo names. Hosted macOS is compilation infrastructure only.
 
 User accepted Orbit's warm ivory/deep ink/burnt orange/serif/native-control UI and asked for no changes. `outputs/orbit-design-preview.png` is a labeled design preview, NOT native execution. UICapsule search AND get_ui_details were actually used (Dynamic AI Composer); SwiftUI UI Patterns and relevant UI/accessibility/color/typography skills were consulted. Preserve this direction.
 
@@ -60,7 +60,7 @@ On macOS: install Xcode/Swift6.2+ and xcodegen; create venv with PyYAML6.0.3; `s
 
 1. DONE: collected final isolated input run, manually inspected before/focus/type/result images and saved successful real-browser evidence. Native event pacing updated to match conservative component settings; final grammar/MLX manifest parse passed again.
 2. DONE: final format/link/contrast checks, evidence copies and source archive created. outputs/Orbit-prototype-source.zip excludes Runtime/disks/weights/build/cache and includes hidden workflows. Separate outputs/OrbitGuest contains current compressed disk/boot data. Canonical checkpoint stays local; repository handoff omits machine/thread identifiers.
-3. Ask once to create PUBLIC Orbit repository on connected account and run prepared free macOS CI. Public visibility is why concrete approval is needed. No paid spending authorized; check allowance/settings. If user selects existing/private repo, follow that scope.
+3. DONE: explicit publication/free build approval received; public repository https://github.com/rtxt007/Orbit created, source uploaded and native/guest builds dispatched. Continue repairing actual compiler failures without asking publication permission again.
 4. Execute native open-model build, fix actual compiler results; then guest workflow/computer profile, dynamic loading and signing/install. Keep compiled/executed/device evidence distinct.
 5. On phone boot/view/manual takeover/tools, install exact local model, run genuine observe/action/check tasks. Measure memory/latency/heat/errors/interventions and compare small SmolVLM2, intermediate Qwen and4B only as resources permit. No benchmark ranking yet.
 6. CPU probe without debugger, uncertain recovery, then separately background guest+model continuation. No auto-replay or force-close continuation claim.
@@ -79,3 +79,6 @@ Final source archive: `outputs/Orbit-prototype-source.zip` with sibling SHA256. 
 ## GitHub publication authorized — latest stage
 
 The user authorized public source placement and free macOS build execution. Repository: https://github.com/rtxt007/Orbit (public, main), created and API-verified. This supersedes earlier pending-approval notes. No paid usage or signing secrets are authorized. Source upload/build verification are in progress; no build result exists yet.
+
+
+Latest source repair: archive omission of App/Runtime and Apple Observation module/type collision fixed. Package/source ignore rules now distinguish root Runtime binaries from App/Runtime Swift source. New packaging regression passes. Core renamed ComputerObservation; all18 XCTest cases passed again locally, final app/MLX grammar and manifest parse passed. Windows portable suite12 total,11 pass/1symlink skip. Corrected source archive is being regenerated and uploaded in full; rerun foundation then full computer build against the corrected tree. Existing open-model run49116433362 may still report old missing-source/name-collision errors because it is pinned to the preceding commit. Guest run49116832283 is SUCCESS and its boot artifact is downloaded. Current local v2 raw disk kernel matches the CI kernel byte-for-byte; CI initramfs SHA25668a8638ea88521f0a9bf01a8ee6ebb9df8fb7f8fdb93f7e02033ad303983215b.

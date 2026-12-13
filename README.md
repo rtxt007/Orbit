@@ -20,7 +20,7 @@ The accepted visual direction uses warm ivory, deep ink, burnt-orange actions, s
 - [Verified UTM artifact inspection](Docs/RUNTIME-ARTIFACT.json)
 - [Durable progress checkpoint](RESUME.md)
 
-From this directory, portable checks run with `python -m unittest discover -s Tests/Portable -v`; native core checks require `swift test`. The prepared GitHub workflow can produce an unsigned IPA after source placement in a user-approved repository. No remote repository or build has been created, and no Apple credentials are in the project.
+From this directory, portable checks run with `python -m unittest discover -s Tests/Portable -v`; native core checks require `swift test`. Authorized native build attempts are running in the public repository. No successful IPA has been recorded yet, and no Apple credentials are in the project.
 
 The current app intentionally pauses the agent and guest CPU when backgrounded. The separate CPU probe measures continued processing; guest/model background continuation is not yet demonstrated. No paid service, remote runtime, JIT, hypervisor, increased-memory or background-GPU entitlement is assumed.
 

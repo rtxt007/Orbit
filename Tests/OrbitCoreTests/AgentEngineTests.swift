@@ -100,7 +100,7 @@ final class AgentEngineTests: XCTestCase {
         let action = ToolAction(kind: .readFile, target: "note.txt")
         let procedure = try ApprovedProcedure(name: "Read note", computerID: "files", actions: [action])
         let model = ProcedureModel(procedure: procedure)
-        let context = ModelContext(goal: "Read note", observation: Observation(revision: "one", text: "note.txt"), results: [], approvedMemory: [])
+        let context = ModelContext(goal: "Read note", observation: ComputerObservation(revision: "one", text: "note.txt"), results: [], approvedMemory: [])
         guard case .act(let replay, _) = try await model.decide(context) else { return XCTFail("Expected reviewed action") }
         XCTAssertEqual(replay.target, "note.txt")
         XCTAssertEqual(replay.kind, .readFile)
@@ -187,7 +187,7 @@ private actor MutableComputer: Computer {
     var executions = 0
     var revision = "one"
     func change() { revision = "two" }
-    func observe() -> Observation { Observation(revision: revision, text: revision) }
+    func observe() -> ComputerObservation { ComputerObservation(revision: revision, text: revision) }
     func execute(_ action: ToolAction) -> ToolResult { executions += 1; return ToolResult(actionID: action.id, output: "ok") }
 }
 private actor GatedModel: LocalModel {

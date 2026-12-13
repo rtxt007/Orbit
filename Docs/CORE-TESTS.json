@@ -26,10 +26,10 @@
     "testTruncatedPacketRejected"
   ],
   "sourceHashes": {
-    "Sources\\OrbitCore\\AgentEngine.swift": "22834153acba4294675067d1d10bbc1a22abb6d6443969fd04ab1a73f67b33df",
+    "Sources\\OrbitCore\\AgentEngine.swift": "3e6a8d1f3317b2bd75fabd52bca7bdd30ebfd410030a28991036ee4cacd60e4a",
     "Sources\\OrbitCore\\CheckpointStore.swift": "e74f6cecbfe36820805f04a3134328428cd935d86598176ccea567efa93d6256",
-    "Sources\\OrbitCore\\Contracts.swift": "a4ea1e432a6ad1edf75bc470c8cca0ce9a8bfb337ef85d86db5354fed81838e3",
-    "Sources\\OrbitCore\\FileComputer.swift": "2673dd8c4c847ab9e6027ec2b5840f23659095b378f0222f5ed4f54e3dac2eb0",
+    "Sources\\OrbitCore\\Contracts.swift": "e1ea099d92999fea1668e65f988fca5a6f4814fba5312cff595c701ec556f801",
+    "Sources\\OrbitCore\\FileComputer.swift": "a28015a3e5799c94eda991f25b234c1fb1656bc0353302e2178ec1b2fb5705ba",
     "Sources\\OrbitCore\\GuestReplyDecoder.swift": "66476eea05dc4a43291b794fe01268480f104cab4864c7b94d6a31022a76366e",
     "Sources\\OrbitCore\\ModelDecisionDecoder.swift": "7f06af6390641be11fda21841c7ad568a57affc9ae53ccf4dbb2d67c8eca3710",
     "Sources\\OrbitCore\\Procedure.swift": "776d67bc000c00751240c87e7cf200df75828498580014f30e87293f3ca0de39",
@@ -37,6 +37,7 @@
   },
   "correctedFailures": [
     "Symlinked parent of a new file on Linux",
-    "Queued serial response must not be attributed to a new action"
+    "Queued serial response must not be attributed to a new action",
+    "Observation type renamed to avoid Apple module shadowing; suite rerun"
   ]
 }

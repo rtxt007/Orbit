@@ -20,7 +20,7 @@ def contrast(a,b):
 def main():
     counts={"json":0,"yaml":0,"plist":0,"python":0,"localMarkdownLinks":0}
     for path in ROOT.rglob("*"):
-        if any(part in {".build","build","Runtime","__pycache__"} for part in path.relative_to(ROOT).parts) or not path.is_file():
+        if path.relative_to(ROOT).parts[0] == "Runtime" or any(part in {".build","build","__pycache__"} for part in path.relative_to(ROOT).parts) or not path.is_file():
             continue
         if path.suffix == ".json": json.loads(path.read_text(encoding="utf-8"));counts["json"]+=1
         elif path.suffix in (".yml",".yaml"): yaml.load(path.read_text(),Loader=yaml.BaseLoader);counts["yaml"]+=1

@@ -1,6 +1,6 @@
 # Build and install Orbit
 
-These commands are prepared and reviewable. **No native build or install has run.** `Docs/VERIFICATION.md` distinguishes executed checks from planned checks. The [durable handoff](../RESUME.md) preserves the complete task state.
+These commands are prepared and reviewable. **Native build attempts have started on hosted macOS; a successful app build and install are not yet recorded.** `Docs/VERIFICATION.md` distinguishes executed checks from planned checks. The [durable handoff](../RESUME.md) preserves the complete task state.
 
 ## Build profiles
 
@@ -14,7 +14,7 @@ The Apple baseline is not the open-model implementation. The file diagnostic is 
 
 ## Immediate next external action
 
-Choose a GitHub repository for this reviewed source and authorize uploading it and running the supplied workflows. **No repository has been created, no code has been published, and no Actions run has been dispatched.** A public repository uses free standard hosted runners; private repositories consume included allowance and can incur charges after it is exhausted. No paid use is authorized. Keep paid usage disabled/use available allowance or an authorized free public build. See [GitHub's runner documentation](https://docs.github.com/en/actions/reference/runners/github-hosted-runners).
+The owner authorized source publication and free build execution. Source is published at [rtxt007/Orbit](https://github.com/rtxt007/Orbit), and [native build attempts](https://github.com/rtxt007/Orbit/actions/workflows/ios-build.yml) are running. The guest build passed after fixing CI export permissions. A public repository uses free standard hosted runners; private repositories consume included allowance and can incur charges after it is exhausted. No paid use is authorized. The native upload is bounded to400MB with one-day retention; recheck remaining artifact allowance before additional runs. See [GitHub's runner documentation](https://docs.github.com/en/actions/reference/runners/github-hosted-runners).
 
 The workflow files must be at the selected repository root under `.github/workflows`; upload the **contents of `outputs/Orbit`**, not its enclosing directory. A copy of the durable checkpoint is included there as repository `RESUME.md`.
 
