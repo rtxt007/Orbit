@@ -3,7 +3,7 @@
   "containerDigest": "sha256:27e5cc21c07d96c69772d5ac5051c96fbb5c0ea4732ffcc598f173d8a29e4670",
   "command": "swift test --scratch-path /build --parallel",
   "exitCode": 0,
-  "executedXCTestCount": 18,
+  "executedXCTestCount": 21,
   "failures": 0,
   "tests": [
     "testFileDiagnosticRequiresBothApprovalsAndVerifiesRealContents",
@@ -23,21 +23,30 @@
     "testOtherBootAndMatchingErrorFailClosed",
     "testPointerAndUnicodeEncoding",
     "testRawRectanglesConvertBGRAndKeepOtherPixels",
-    "testTruncatedPacketRejected"
+    "testTruncatedPacketRejected",
+    "testBootConsoleExpandsToDesktopWithoutClippingNewPixels",
+    "testResizeNegotiationAndIgnoredPseudoRectanglePosition",
+    "testInvalidResizeRejectedWithoutReplacingExistingFramebuffer"
   ],
   "sourceHashes": {
-    "Sources\\OrbitCore\\AgentEngine.swift": "3e6a8d1f3317b2bd75fabd52bca7bdd30ebfd410030a28991036ee4cacd60e4a",
-    "Sources\\OrbitCore\\CheckpointStore.swift": "e74f6cecbfe36820805f04a3134328428cd935d86598176ccea567efa93d6256",
-    "Sources\\OrbitCore\\Contracts.swift": "e1ea099d92999fea1668e65f988fca5a6f4814fba5312cff595c701ec556f801",
-    "Sources\\OrbitCore\\FileComputer.swift": "a28015a3e5799c94eda991f25b234c1fb1656bc0353302e2178ec1b2fb5705ba",
-    "Sources\\OrbitCore\\GuestReplyDecoder.swift": "66476eea05dc4a43291b794fe01268480f104cab4864c7b94d6a31022a76366e",
-    "Sources\\OrbitCore\\ModelDecisionDecoder.swift": "7f06af6390641be11fda21841c7ad568a57affc9ae53ccf4dbb2d67c8eca3710",
-    "Sources\\OrbitCore\\Procedure.swift": "776d67bc000c00751240c87e7cf200df75828498580014f30e87293f3ca0de39",
-    "Sources\\OrbitCore\\RFBWire.swift": "6fe7a51c77c284da6f81d8f5e123bdf60fb3f4acef307751ab469b74b457d7c8"
+    "Sources/OrbitCore/AgentEngine.swift": "3e6a8d1f3317b2bd75fabd52bca7bdd30ebfd410030a28991036ee4cacd60e4a",
+    "Sources/OrbitCore/CheckpointStore.swift": "e74f6cecbfe36820805f04a3134328428cd935d86598176ccea567efa93d6256",
+    "Sources/OrbitCore/Contracts.swift": "e1ea099d92999fea1668e65f988fca5a6f4814fba5312cff595c701ec556f801",
+    "Sources/OrbitCore/FileComputer.swift": "a28015a3e5799c94eda991f25b234c1fb1656bc0353302e2178ec1b2fb5705ba",
+    "Sources/OrbitCore/GuestReplyDecoder.swift": "66476eea05dc4a43291b794fe01268480f104cab4864c7b94d6a31022a76366e",
+    "Sources/OrbitCore/ModelDecisionDecoder.swift": "7f06af6390641be11fda21841c7ad568a57affc9ae53ccf4dbb2d67c8eca3710",
+    "Sources/OrbitCore/Procedure.swift": "776d67bc000c00751240c87e7cf200df75828498580014f30e87293f3ca0de39",
+    "Sources/OrbitCore/RFBWire.swift": "cd3f41bd25d75fd52178da60d310101cc2b37c37d94a68d2be3ce69473b10a3b"
   },
   "correctedFailures": [
     "Symlinked parent of a new file on Linux",
     "Queued serial response must not be attributed to a new action",
     "Observation type renamed to avoid Apple module shadowing; suite rerun"
-  ]
+  ],
+  "latestExecution": {
+    "dateLocal": "2026-12-14",
+    "result": "21 XCTest executions passed",
+    "rawTranscript": "Desktop tool execution session19919 exited0; native CI log to follow",
+    "scope": "Linux shared core, not the updated iPhone app"
+  }
 }

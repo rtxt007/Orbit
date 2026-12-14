@@ -4,6 +4,9 @@ import OrbitCore
 struct LabView: View {
     @Bindable var store: OrbitStore
     @Bindable private var probe = BackgroundProbe.shared
+    @State private var collectingComputerReport = false
+    @State private var computerReport: URL?
+    @State private var computerReportError: String?
     @Environment(\.dismiss) private var dismiss
     var body: some View {
         NavigationStack {
@@ -25,6 +28,19 @@ struct LabView: View {
                     capability("Local Linux desktop", value: EmbeddedComputerHost.shared.isBundled ? EmbeddedComputerHost.shared.status : "Runtime not installed", symbol: "desktopcomputer")
                     capability("Native MLX vision model", value: OpenModelFactory.isCompiled ? (OpenModelFactory.isInstalled ? "Local folder present · verification on load" : "Copy a verified model folder") : "Build the open-model profile", symbol: "eye")
                     Text("The local desktop control adapter is experimental. There is no remote runtime and no embedded browser standing in for Linux.").font(.footnote).foregroundStyle(OrbitTheme.secondary)
+                    Button(collectingComputerReport ? "Collecting computer report…" : "Save computer report", systemImage: "doc.text.magnifyingglass") {
+                        collectingComputerReport = true
+                        computerReportError = nil
+                        Task {
+                            defer { collectingComputerReport = false }
+                            do { computerReport = try await EmbeddedComputerHost.shared.saveDiagnostics() }
+                            catch { computerReportError = error.localizedDescription }
+                        }
+                    }.disabled(!EmbeddedComputerHost.shared.ready || store.isActive || collectingComputerReport)
+                    if collectingComputerReport { ProgressView().accessibilityLabel("Collecting local computer diagnostics") }
+                    if let computerReportError { Text(computerReportError).font(.footnote).foregroundStyle(.red) }
+                    if let computerReport { ShareLink("Share computer report", item: computerReport) }
+                    Text("Reads display size, process names, memory and startup logs from the local guest, then saves a report on this phone. Run it while the agent is idle.").font(.footnote).foregroundStyle(OrbitTheme.secondary)
                 }
                 Section("Home Screen experiment") {
                     Text("Run a 120-batch CPU check, then return to the Home Screen. The log records completed work and app state. This does not test a VM or background GPU inference.").font(.subheadline)

@@ -1,3 +1,5 @@
+Latest execution:21 XCTest cases passed on Linux Swift6.2.4, session19919 exit0. Exact latest source hashes/test names are in CORE-TESTS.json. The following retained raw compiler/test output is the preceding18-test run, not a claim of21 raw lines.
+
 Final renamed-core rebuild/test output; compiler start is in the command transcript.
 [16/18] Emitting module OrbitCoreTests
 [17/18] Compiling OrbitCoreTests AgentEngineTests.swift

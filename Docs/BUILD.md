@@ -1,5 +1,7 @@
 # Build and install Orbit
 
+Current14December source update:0.1.1/build2 adds DesktopSize negotiation/full refresh and a user-triggered Lab computer report.21 shared tests and Swift grammar pass. The installed0.1.0 phone build reached Linux/xterm but its view is cropped; Firefox rendering/inference remain unverified. Updated Apple build is the next gate. See [resize notes](PHONE-RESIZE.md). Earlier build results below refer to0.1.0.
+
 These commands are prepared and reviewable. **Both foundation and full computer profiles successfully compiled and packaged unsigned iPhone apps on hosted macOS. Installation and execution remain untested.** `Docs/VERIFICATION.md` distinguishes executed checks from planned checks. The [durable handoff](../RESUME.md) preserves the complete task state.
 
 ## Build profiles

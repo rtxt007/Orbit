@@ -1,5 +1,7 @@
 # Orbit continuation checkpoint
 
+Current14December source update:0.1.1/build2 adds DesktopSize negotiation/full refresh and a user-triggered Lab computer report.21 shared tests and Swift grammar pass. The installed0.1.0 phone build reached Linux/xterm but its view is cropped; Firefox rendering/inference remain unverified. Updated Apple build is the next gate. See [resize notes](Docs/PHONE-RESIZE.md). Earlier build results below refer to0.1.0.
+
 Updated 13 December 2026. This is the authoritative current state. Credit balance is unknown; saved progress enables resumption without promising uninterrupted execution.
 
 ## Immediate state

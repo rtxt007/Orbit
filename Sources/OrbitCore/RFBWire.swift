@@ -1,11 +1,29 @@
 import Foundation
 
-/// Minimal RFB 3.8, raw encoding only. Kept independent of UIKit for byte-level tests.
+public enum RFBRectangle: Equatable, Sendable {
+    case raw(x: Int, y: Int, width: Int, height: Int)
+    case desktopSize(width: Int, height: Int)
+}
+
+/// RFB 3.8 raw pixels and DesktopSize. Independent of UIKit for protocol tests.
 public enum RFBWire {
     public static let version = Data("RFB 003.008\n".utf8)
     // 32 bpp, 24 depth, little endian, true color, RGB shifts 16/8/0.
     public static let pixelFormat = Data([0,0,0,0, 32,24,0,1, 0,255,0,255,0,255, 16,8,0, 0,0,0])
     public static let rawEncoding = Data([2,0,0,1,0,0,0,0])
+    // Raw(0), DesktopSize(-223). Linux changes display mode after the boot console.
+    public static let supportedEncodings = Data([2,0,0,2, 0,0,0,0, 255,255,255,33])
+    public static func rectangleHeader(_ data: Data) throws -> RFBRectangle {
+        guard data.count == 12 else { throw AgentError.invalidAction }
+        let x = Int(try uint16(data)), y = Int(try uint16(data, at: 2))
+        let width = Int(try uint16(data, at: 4)), height = Int(try uint16(data, at: 6))
+        guard (1...2048).contains(width), (1...2048).contains(height) else { throw AgentError.invalidAction }
+        switch try uint32(data, at: 8) {
+        case 0: return .raw(x: x, y: y, width: width, height: height)
+        case 0xffff_ff21: return .desktopSize(width: width, height: height)
+        default: throw AgentError.unavailable("The local desktop sent an unsupported encoding.")
+        }
+    }
     public static func updateRequest(width: UInt16, height: UInt16) -> Data {
         Data([3,0,0,0,0,0] + be(width) + be(height))
     }
@@ -45,6 +63,16 @@ public struct RawFramebuffer: Sendable {
         guard (1...2048).contains(width), (1...2048).contains(height) else { throw AgentError.invalidAction }
         self.width = width; self.height = height
         rgba = Data(repeating: 0, count: width * height * 4)
+    }
+    public mutating func resize(width: Int, height: Int) throws {
+        var resized = try RawFramebuffer(width: width, height: height)
+        let rowBytes = min(self.width, width) * 4
+        // RFC6143 preserves the overlapping top-left pixels until the full refresh.
+        for row in 0..<min(self.height, height) {
+            let source = row * self.width * 4, destination = row * width * 4
+            resized.rgba.replaceSubrange(destination..<destination + rowBytes, with: rgba[source..<source + rowBytes])
+        }
+        self = resized
     }
     public mutating func apply(x: Int, y: Int, width w: Int, height h: Int, bgra: Data) throws {
         guard x >= 0, y >= 0, w > 0, h > 0, x + w <= width, y + h <= height, bgra.count == w*h*4 else { throw AgentError.invalidAction }

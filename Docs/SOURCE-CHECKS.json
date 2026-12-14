@@ -1,11 +1,11 @@
 {
   "kind": "Portable structural checks; not Apple SDK compilation",
   "counts": {
-    "json": 23,
+    "json": 24,
     "yaml": 4,
     "plist": 1,
     "python": 12,
-    "localMarkdownLinks": 19
+    "localMarkdownLinks": 23
   },
   "declaredTokenContrast": {
     "lightInkOnPage": 13.666,
@@ -17,7 +17,7 @@
     "darkAccentOnPage": 8.302
   },
   "sharedCoreEvidence": {
-    "executedTests": 18,
+    "executedTests": 21,
     "exitCode": 0,
     "environment": "Official Swift 6.2.4 Linux container on local Windows Docker; not iOS"
   },

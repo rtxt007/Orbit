@@ -1,5 +1,7 @@
 # Verification record - 13 December 2026
 
+Current14December source update:0.1.1/build2 adds DesktopSize negotiation/full refresh and a user-triggered Lab computer report.21 shared tests and Swift grammar pass. The installed0.1.0 phone build reached Linux/xterm but its view is cropped; Firefox rendering/inference remain unverified. Updated Apple build is the next gate. See [resize notes](PHONE-RESIZE.md). Earlier build results below refer to0.1.0.
+
 ## Compiled and packaged for iPhone
 
 Both [foundation run49118447558](https://github.com/rtxt007/Orbit/actions/runs/49118447558) and [computer run49118450376](https://github.com/rtxt007/Orbit/actions/runs/49118450376) succeeded on source `1df0160b73188bce9aba20f9313a3a721e313879`, using actual Xcode26.6, Apple Swift6.3.3 and macOS26.7.3. They compiled/linked and packaged unsigned device IPAs. The full computer profile includes MLX and embedded UTM SE interpreter frameworks plus guest kernel/initramfs. No signing credentials were used.

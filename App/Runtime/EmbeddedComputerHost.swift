@@ -68,6 +68,51 @@ final class EmbeddedComputerHost {
         do { frame = try await computer.observe().screenshotPNG } catch { status = error.localizedDescription }
     }
     func presentFrame(_ data: Data) { frame = data }
+    /// Explicit Lab action: fixed read-only health checks, not a model-selected command.
+    func saveDiagnostics() async throws -> URL {
+        guard ready, let computer else { throw AgentError.unavailable("Boot the local computer before saving its report.") }
+        let command = #"""
+        python3 - <<'ORBIT_REPORT'
+        import ctypes as c,json,os,re
+        from pathlib import Path
+        report={"kind":"Read-only local Linux health check","kernel":list(os.uname())}
+        names=set()
+        for path in Path('/proc').glob('[0-9]*/comm'):
+            try: names.add(path.read_text().strip())
+            except OSError: pass
+        report['processNames']=sorted(names)[:128]
+        report['memory']=Path('/proc/meminfo').read_text()[:2000]
+        try:
+            x=c.CDLL('libX11.so.6')
+            x.XOpenDisplay.argtypes=[c.c_char_p];x.XOpenDisplay.restype=c.c_void_p
+            x.XDisplayWidth.argtypes=[c.c_void_p,c.c_int];x.XDisplayWidth.restype=c.c_int
+            x.XDisplayHeight.argtypes=[c.c_void_p,c.c_int];x.XDisplayHeight.restype=c.c_int
+            x.XCloseDisplay.argtypes=[c.c_void_p]
+            d=x.XOpenDisplay(b':0')
+            if d:
+                report['desktopSize']=[x.XDisplayWidth(d,0),x.XDisplayHeight(d,0)]
+                x.XCloseDisplay(d)
+            else: report['displayError']='X display unavailable'
+        except Exception as error: report['displayError']=type(error).__name__
+        logs={}
+        for name in ['orbit-desktop.log','orbit-xorg.log','orbit-agent.log']:
+            try:
+                with Path('/var/log',name).open('rb') as stream:
+                    stream.seek(0,2);stream.seek(max(0,stream.tell()-8000))
+                    logs[name]=re.sub(r'orbit_nonce=[^\s]+','orbit_nonce=[REDACTED]',stream.read().decode(errors='replace'))
+            except OSError as error: logs[name]=type(error).__name__
+        report['logTails']=logs
+        print(json.dumps(report,indent=2))
+        ORBIT_REPORT
+        """#
+        let result = try await computer.execute(ToolAction(kind: .command, value: command))
+        let safe = result.output.replacingOccurrences(of: #"orbit_nonce=[^\s]+"#, with: "orbit_nonce=[REDACTED]", options: .regularExpression)
+        let header = "Orbit computer report\nDate: \(ISO8601DateFormatter().string(from: Date()))\nApp physical footprint bytes: \(OrbitPhysicalFootprint())\nThermal state: \(ProcessInfo.processInfo.thermalState.rawValue)\nNo model benchmark is performed by this check.\n\n"
+        try FileManager.default.createDirectory(at: workspace, withIntermediateDirectories: true)
+        let destination = workspace.appendingPathComponent("computer-report-\(UUID().uuidString).txt")
+        try Data((header + safe).utf8).write(to: destination, options: [.atomic])
+        return destination
+    }
     func resumeCPUIfNeeded() async throws {
         if started { try await QMPControl.command("cont") }
     }

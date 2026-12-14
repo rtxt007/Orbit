@@ -38,7 +38,7 @@ actor LocalDesktopComputer: Computer {
         _ = try await socket.read(nameLength)
         frame = try RawFramebuffer(width: width, height: height)
         try await socket.send(RFBWire.pixelFormat)
-        try await socket.send(RFBWire.rawEncoding)
+        try await socket.send(RFBWire.supportedEncodings)
         channel = socket
         return socket
     }
@@ -51,24 +51,40 @@ actor LocalDesktopComputer: Computer {
             guard var image = frame else { throw AgentError.invalidAction }
             try await socket.send(RFBWire.updateRequest(width: UInt16(image.width), height: UInt16(image.height)))
             var receivedFrame = false
+            var messages = 0
+            var resizes = 0
             while !receivedFrame {
                 try Task.checkCancellation()
+                messages += 1
+                guard messages <= 128 else { throw AgentError.unavailable("The local display did not return a complete frame.") }
                 let type = try await socket.read(1).first ?? 255
                 switch type {
                 case 0:
                     let update = try await socket.read(3)
                     let count = Int(try RFBWire.uint16(update, at: 1))
                     guard count > 0, count <= 4096 else { throw AgentError.invalidAction }
-                    for _ in 0..<count {
+                    var resized = false
+                    for index in 0..<count {
                         let rect = try await socket.read(12)
-                        let x = Int(try RFBWire.uint16(rect)), y = Int(try RFBWire.uint16(rect, at: 2))
-                        let w = Int(try RFBWire.uint16(rect, at: 4)), h = Int(try RFBWire.uint16(rect, at: 6))
-                        guard try RFBWire.uint32(rect, at: 8) == 0, w > 0, h > 0,
-                              x+w <= image.width, y+h <= image.height else { throw AgentError.invalidAction }
-                        let pixels = try await socket.read(w*h*4)
-                        try image.apply(x: x, y: y, width: w, height: h, bgra: pixels)
+                        switch try RFBWire.rectangleHeader(rect) {
+                        case let .raw(x, y, w, h):
+                            guard x+w <= image.width, y+h <= image.height else { throw AgentError.invalidAction }
+                            let pixels = try await socket.read(w*h*4)
+                            try image.apply(x: x, y: y, width: w, height: h, bgra: pixels)
+                        case let .desktopSize(width, height):
+                            // DesktopSize is the final rectangle and has no pixel payload.
+                            guard index == count - 1, resizes < 8 else { throw AgentError.invalidAction }
+                            try image.resize(width: width, height: height)
+                            resizes += 1
+                            resized = true
+                        }
                     }
-                    receivedFrame = true
+                    if resized {
+                        // Discard the cropped boot-sized view: ask for the entire new desktop.
+                        try await socket.send(RFBWire.updateRequest(width: UInt16(image.width), height: UInt16(image.height)))
+                    } else {
+                        receivedFrame = true
+                    }
                 case 2: break // bell
                 case 3:
                     let cut = try await socket.read(7)
@@ -85,7 +101,8 @@ actor LocalDesktopComputer: Computer {
                                    bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.last.rawValue),
                                    provider: provider, decode: nil, shouldInterpolate: false, intent: .defaultIntent),
                   let png = UIImage(cgImage: cg).pngData() else { throw AgentError.invalidAction }
-            let revision = SHA256.hash(data: image.rgba).map { String(format: "%02x", $0) }.joined()
+            // Equal pixel bytes under a different geometry must invalidate an old approval.
+            let revision = "\(image.width)x\(image.height):" + SHA256.hash(data: image.rgba).map { String(format: "%02x", $0) }.joined()
             return ComputerObservation(revision: revision, text: "Local Linux desktop, \(image.width)×\(image.height). Available tools: click, type, scroll, command, readFile, writeFile. Files are relative to /home/orbit. Commands run as user orbit in Linux.", screenshotPNG: png)
         } catch { disconnect(); throw error }
     }

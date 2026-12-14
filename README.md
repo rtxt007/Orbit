@@ -2,7 +2,7 @@
 
 A native iPhone feasibility prototype for a local general-purpose agent and its own graphical Linux computer.
 
-**Feasibility foundation:** 18 shared Swift tests pass. The Linux desktop, Firefox, file/command tools and a real click/type/result check have run locally on Windows Docker. The foundation and full MLX/computer profiles now compile and produce unsigned iPhone IPAs. On-phone guest/inference operation and background capability remain unverified. This is not the completed iPhone computer-use milestone.
+**Feasibility foundation:**21 shared Swift tests pass. The Linux desktop, Firefox, file/command tools and a real click/type/result check have run locally on Windows Docker. The foundation and full MLX/computer profiles now compile and produce unsigned iPhone IPAs. First phone launch, native file/approval execution and initial Linux boot are established. Full browser rendering, inference and background capability remain unverified. This is not the completed iPhone computer-use milestone.
 
 Read the durable [resume checkpoint](RESUME.md) first when continuing this work. The accepted [design preview](Design/preview.html) contains UI fixtures, not a running app.
 
@@ -25,3 +25,5 @@ From this directory, portable checks run with `python -m unittest discover -s Te
 The current app intentionally pauses the agent and guest CPU when backgrounded. The separate CPU probe measures continued processing; guest/model background continuation is not yet demonstrated. No paid service, remote runtime, JIT, hypervisor, increased-memory or background-GPU entitlement is assumed.
 
 Public source repository: [rtxt007/Orbit](https://github.com/rtxt007/Orbit). The owner authorized publication and free macOS build execution. The [full computer build](https://github.com/rtxt007/Orbit/actions/runs/49118450376) succeeded; [build and archive evidence](Docs/CI/computer-build.json) records its exact source revision. Next is local signing/install and actual phone execution.
+
+Current source is0.1.1/build2: [boot-display resize correction and local computer report](Docs/PHONE-RESIZE.md). The previous0.1.0 IPA compiled/installed; this updated native build is being validated separately.
