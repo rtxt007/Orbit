@@ -111,6 +111,10 @@ actor LocalDesktopComputer: Computer {
         guard !working else { throw AgentError.invalidTransition }
         working = true; defer { working = false }
         try action.validate()
+        // The serial terminal/file bridge remains useful when the display is reconnecting.
+        if action.kind == .command || action.kind == .readFile || action.kind == .writeFile {
+            return try await guest.execute(action)
+        }
         guard let image = frame, let socket = channel else { throw AgentError.unavailable("Observe the local desktop before sending input.") }
         do {
             switch action.kind {
@@ -138,7 +142,7 @@ actor LocalDesktopComputer: Computer {
                     try await socket.send(RFBWire.key(symbol, down: false))
                     try await Task.sleep(for: .milliseconds(150))
                 }
-            case .command, .readFile, .writeFile: return try await guest.execute(action)
+            case .command, .readFile, .writeFile: throw AgentError.invalidTransition
             }
             try await Task.sleep(for: .seconds(3))
             return ToolResult(actionID: action.id, output: "Input dispatched. Observe again to verify.")

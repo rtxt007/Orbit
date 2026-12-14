@@ -107,7 +107,9 @@ final class EmbeddedComputerHost {
         """#
         let result = try await computer.execute(ToolAction(kind: .command, value: command))
         let safe = result.output.replacingOccurrences(of: #"orbit_nonce=[^\s]+"#, with: "orbit_nonce=[REDACTED]", options: .regularExpression)
-        let header = "Orbit computer report\nDate: \(ISO8601DateFormatter().string(from: Date()))\nApp physical footprint bytes: \(OrbitPhysicalFootprint())\nThermal state: \(ProcessInfo.processInfo.thermalState.rawValue)\nNo model benchmark is performed by this check.\n\n"
+        let footprint = OrbitPhysicalFootprint()
+        let footprintText = footprint > 0 ? String(footprint) : "unavailable"
+        let header = "Orbit computer report\nDate: \(ISO8601DateFormatter().string(from: Date()))\nApp physical footprint bytes: \(footprintText)\nThermal state: \(ProcessInfo.processInfo.thermalState.rawValue)\nNo model benchmark is performed by this check.\n\n"
         try FileManager.default.createDirectory(at: workspace, withIntermediateDirectories: true)
         let destination = workspace.appendingPathComponent("computer-report-\(UUID().uuidString).txt")
         try Data((header + safe).utf8).write(to: destination, options: [.atomic])
